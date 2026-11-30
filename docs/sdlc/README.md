@@ -1,20 +1,20 @@
 # Sliders lifecycle register
 
-The project follows the 14-process SDLC from the `sdlc-ai-delivery` skill. Begin with [DISC-001](../discovery.md). Source evidence and repository artifacts govern subsequent work. Research spikes support analysis and do not imply that production implementation has started.
+The project follows the 14-process SDLC from the `sdlc-ai-delivery` skill. Begin with [DISC-001](../discovery.md). U05 now authorizes the complete local test build, recorded in [NEED-001](02-stakeholder-needs.md) and [CHG-002](changes/CHG-002.md). Implementation authorization is distinct from accepting unmeasured quality or approving a production release.
 
 | Process | Primary artifact | Current status |
 | --- | --- | --- |
 | 1 Business or Mission Analysis | [DISC-001](../discovery.md) | Discovery recorded; proposed mission measures await review |
-| 2 Stakeholder Needs and Requirements Definition | Needs currently captured in DISC-001 U01–U04 and [requirements section 1](../requirements.md) | Formal needs artifact not yet established |
-| 3 System Requirement Definition | [Initial requirements](../requirements.md), A01–A08, S01–S09, T01–T13, N01–N04 | Draft; interface and quality thresholds require refinement |
-| 4 Architecture Definition | Future architecture artifact | Not started; native stack is a proposal |
-| 5 Design Definition | Future component specifications | Not started |
+| 2 Stakeholder Needs and Requirements Definition | [NEED-001](02-stakeholder-needs.md) | U05 local implementation scope recorded |
+| 3 System Requirement Definition | [REQ-001](03-local-contract.md) and [initial requirements](../requirements.md) | Local assertions RC01–RC07 defined; release thresholds pending |
+| 4 Architecture Definition | [ARCH-001](04-architecture.md) | Native local candidate implemented within U05 scope |
+| 5 Design Definition | [DESIGN-001](05-design.md) | Components and behavioral checks defined |
 | 6 System Analysis | [SA-001](06-system-analysis.md) | Discovery claims assessed with explicit limits; human verdict review pending |
-| 7 Implementation | Future implementation evidence | Product not started; bounded probe source exists under spikes |
-| 8 Integration | Future integrated build evidence | Not started; individual upstream smoke builds are not a Sliders integration |
-| 9 Verification | Future verification evidence | Not started; discovery checks are not release verification |
-| 10 Transition | Future readiness/deployment record | Not started |
-| 11 Validation | Future fitness-for-purpose and KPI verdict | Not started |
+| 7 Implementation | [Local build record](07-10-local-build.md) | Compiled CLI, scripts and skill implemented |
+| 8 Integration | [Local build record](07-10-local-build.md) | Caption, ASR and imported-slide workflows exercised |
+| 9 Verification | [Local build record](07-10-local-build.md) | Behavioral tests, native build and live evidence recorded; broad benchmarks open |
+| 10 Transition | [Test guide](../testing.md) and [build record](07-10-local-build.md) | Local user-test handoff ready; redistribution not qualified |
+| 11 Validation | [Local build record](07-10-local-build.md) | Awaiting the user's fitness-for-purpose evaluation |
 | 12 Operation | Future KPI readings and incidents | Not started |
 | 13 Maintenance | [CHG-001](changes/CHG-001.md) as an initial change-impact record | SDLC baseline established; no production maintenance claimed |
 | 14 Disposal | Proposed RET01–RET03 in DISC-001 | Criteria drafted; no retirement decision |
@@ -37,4 +37,4 @@ The project follows the 14-process SDLC from the `sdlc-ai-delivery` skill. Begin
 | Deliver and run | 10–12 | Installation/readiness, fitness-for-purpose, operational KPI evidence | Not ready |
 | Disposal | 14 | Retirement criteria met and human authorization | Not applicable |
 
-Current authorized work was discovery and repository setup. The next lifecycle work is to formalize needs and requirements, settle packaging and evaluation scope, and prepare the Define package. No production architecture or implementation is being represented as approved.
+U05 authorizes the local implementation/test handoff while formal release gates remain pending. The next evidence is the user's trial of the complete workflow, followed by any requirement/design changes and the outstanding accuracy and clean-install benchmarks. No production transition or unmeasured quality acceptance is claimed.

@@ -8,7 +8,7 @@ Treat discovery spikes as evidence gathering, separate from production implement
 
 When a requirement or upstream assumption changes, update the affected artifacts and traceability records. Human approval must be recorded explicitly; do not infer architecture, quality thresholds, or gate approval from encouragement. Prepare a concrete gate package before requesting a decision. Continue authorized research and reversible work without adding approval steps.
 
-The current discovery constraint is no Python runtime, bundled Python, pip, or virtual environments in the delivered workflow. Native companion tools and model files are being evaluated; a single executable with no companions is not yet a committed requirement. Never reintroduce yt-dlp as a default without an explicit change to that constraint.
+The implementation constraint is no Python runtime, bundled Python, pip, or virtual environments in the delivered workflow. U05 authorizes the local native Go test build with companion tools/model files and URL scripts; see NEED-001 and CHG-002. A single executable containing every native engine is not committed. Never reintroduce yt-dlp as a default without an explicit change to the constraint.
 
 ## Code discovery
 

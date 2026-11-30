@@ -4,6 +4,8 @@ Draft for product and implementation discussion, 30 November 2026.
 
 Updated 1 December 2026 following [DISC-001](discovery.md) and [CHG-001](sdlc/changes/CHG-001.md). This remains the combined initial needs/requirements draft; formal Process 2 and Process 3 acceptance is tracked in the [SDLC register](sdlc/README.md).
 
+U05 subsequently authorized a complete local implementation and URL launch scripts. [NEED-001](sdlc/02-stakeholder-needs.md), [REQ-001](sdlc/03-local-contract.md) and [CHG-002](sdlc/changes/CHG-002.md) define this test-build scope. [Testing instructions](testing.md) describe the implemented commands; the initial proposed CLI examples below remain design history where names differ.
+
 Build a simple compiled CLI that turns a YouTube presentation into reusable slide images, accurate timestamps, and a timed transcript. A separate stage uses those timestamps and images to produce a faithful, readable rewrite. An AI assistant must be able to consume the intermediate output through a skill and compile the final document without repeating the expensive extraction work.
 
 ## 1. User requirements and proposed choices
@@ -51,7 +53,7 @@ In this proposed MVP, the writing operation runs in the assistant/skill. The CLI
 
 ### Beyond the MVP
 
-Batch URLs, playlist expansion, automatic slide cropping, OCR, speaker diarization, integrated LLM providers, translation, and PDF or PowerPoint export can follow. A GUI, hosted service, and video editing are outside the initial scope.
+Batch URLs, playlist expansion, automatic slide cropping, OCR, speaker diarization, translation, and PDF or PowerPoint export can follow. A GUI, hosted service, and video editing are outside the initial scope. The U05 test build adds an opt-in generic chat-completions HTTP rewrite adapter; it requires a user-configured endpoint/model and shares the skill's validated exchange contract. Extraction does not call it.
 
 ## 3. Acquisition requirements
 

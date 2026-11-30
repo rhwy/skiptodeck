@@ -1,0 +1,72 @@
+{
+  "version": "0.1.0",
+  "date": "2026-12-01",
+  "host": "macOS arm64",
+  "model_exchange": "isolated fixture; no real hosted model tested",
+  "bundles": {
+    "captions": {
+      "source_id": "JNexz3Tbiu8",
+      "slides": 21,
+      "segments": 603,
+      "transcript_kind": "automatic",
+      "model": null,
+      "unknown_markers": 0,
+      "stages": {
+        "metadata": "complete",
+        "prepare": "complete",
+        "render": "complete",
+        "slides": "reused",
+        "transcript": "complete"
+      }
+    },
+    "legacy": {
+      "source_id": "JNexz3Tbiu8",
+      "slides": 18,
+      "segments": 603,
+      "transcript_kind": "automatic",
+      "model": null,
+      "unknown_markers": 0,
+      "stages": {
+        "metadata": "complete",
+        "prepare": "complete",
+        "render": "complete",
+        "slides": "complete",
+        "transcript": "complete"
+      }
+    },
+    "asr": {
+      "source_id": "JNexz3Tbiu8",
+      "slides": 18,
+      "segments": 121,
+      "transcript_kind": "asr",
+      "model": "ggml-tiny.en.bin",
+      "unknown_markers": 0,
+      "stages": {
+        "metadata": "complete",
+        "prepare": "complete",
+        "render": "complete",
+        "slides": "complete",
+        "transcript": "complete"
+      }
+    }
+  },
+  "restricted_runtime": {
+    "path": "/nonexistent",
+    "native_media_tools": "absolute FFmpeg/ffprobe paths",
+    "result": {
+      "bundle": "output/JNexz3Tbiu8",
+      "command": "run",
+      "stages": {
+        "metadata": "complete",
+        "prepare": "complete",
+        "render": "complete",
+        "slides": "reused",
+        "transcript": "complete"
+      },
+      "status": "complete",
+      "warnings": [
+        "trailing transcript gap 1178703–1196000ms; review source"
+      ]
+    }
+  }
+}

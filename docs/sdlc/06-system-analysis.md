@@ -80,6 +80,8 @@ N01 supersedes the bundled-downloader proposal. C02/RS01 affect A01/A07 and futu
 
 ## Respond
 
+For U05's later implementation, [BUILD-001](07-10-local-build.md) now records integrated native caption/ASR acquisition, automatic frame extraction, legacy import, reuse, preparation and rendering, plus structural model-exchange tests. These support local functional integration beyond the earlier bounded probes. C07 transcript fidelity, broad downloader reliability, quantified detector accuracy and clean-target packaging remain unproved; the local build does not automatically close those quality claims.
+
 ### Decisions and outputs
 
 **SA-D01**, C01–C06: recommend OPT01 + OPT06 + OPT09 as the candidate direction, with OPT03 as an audio contingency. This is a proposal for architecture review; there is no approved fallback chain yet.

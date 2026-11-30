@@ -13,4 +13,4 @@ This matrix links [DISC-001](../discovery.md) goals and constraints to existing 
 | RS03/RS06 | A02/S06/T13 and alignment contract | EV05/EV08 | Timeline origin, offsets, duration and tolerance policy |
 | U04 → N04 | Lifecycle register, agent instructions, change propagation | Git initialization; [CHG-001](changes/CHG-001.md) | Define/Prove/Build/Deliver gate evidence as work advances |
 
-There are no product verification results yet. Unsupported reliability, quality, portability and single-executable claims remain explicitly open in SA-001.
+U05 → NEED01–NEED04 → RC01–RC07 → ARCH-001/DESIGN-001 → BUILD-001 B01–B04 → V01–V08 now traces the local implementation and verification. See [the build record](07-10-local-build.md). Unsupported broad reliability, semantic quality, portability and single-executable claims remain explicitly open in SA-001; user acceptance is pending.

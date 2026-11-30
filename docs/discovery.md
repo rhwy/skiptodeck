@@ -102,6 +102,8 @@ These are proposed business criteria, not an authorization to retire anything.
 
 ## Respond
 
+U05 later authorized continuing to a complete local feature build and URL scripts. See [NEED-001](sdlc/02-stakeholder-needs.md) and [CHG-002](sdlc/changes/CHG-002.md); this discovery record remains the source of the original feasibility findings rather than the current implementation status.
+
 ### Decisions and outputs
 
 - **D01**, U04/N04: initialized a local Git repository on `main`; no remote or publication was requested.

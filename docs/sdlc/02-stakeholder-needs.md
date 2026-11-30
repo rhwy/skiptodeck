@@ -1,0 +1,23 @@
+# Stakeholder needs for the local test build
+
+## Metadata
+
+artifact_id: NEED-001; process_id: 2; owner: requester accountable, agent drafter; status: implementation scope authorized; version: 0.1, 1 December 2026. Sources: DISC-001 U01–U04 and U05 below. Consumers: requirements, architecture, verification and user validation.
+
+<!-- Preserve IDs and authorization scope. Do not equate permission to implement with release-quality acceptance. -->
+
+## Sense
+
+**U05:** “please continue, i want to test it with all features once done and please don't forget to add scripts so that i can run it with a youtube url”.
+
+**NEED01:** accept a YouTube URL through a runnable script. **NEED02:** deliver the two-stage workflow, including actual caption output, slide timestamps, optional generated transcription, assistant rewrite exchange and Markdown. **NEED03:** keep the no-Python constraint and preserve original evidence. **NEED04:** let the user test a completed local candidate without repeated setup questions.
+
+## Analyse
+
+U05 explicitly authorizes implementation and reversible local integration work. Use native companion processes for this test build. Direct HTTP model rewriting is optional and user-configured; the assistant skill remains the default editorial integration. Model downloads belong to an explicit setup command. Architecture and KPI acceptance remain distinguishable from implementation authorization.
+
+Impact: requirements, Processes 3–10, source and scripts; CHG-002 records propagation. Claims to verify include complete downloads, timestamp continuity, caption priority, repeatable bundles and rewrite coverage.
+
+## Respond
+
+Implement NEED01–NEED04 and document exact commands and limitations. Tests and live evidence determine build readiness; user evaluation determines fitness for purpose. No production deployment, external publication or acceptance of unmeasured quality targets is authorized or claimed.
