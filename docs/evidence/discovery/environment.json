@@ -1,0 +1,43 @@
+{
+  "host": "Darwin arm64",
+  "go": "go version go1.26.1 darwin/arm64",
+  "ffmpeg": "ffmpeg version 8.0.1 Copyright (c) 2000-2025 the FFmpeg developers",
+  "cmake": "cmake version 4.1.1",
+  "runtime_path": "/nonexistent for downloader and whisper probes",
+  "go_build_cgo_enabled": false,
+  "source_pins": {
+    "youtube": "d3292dc6531049059bd0e907803654f105ae7227",
+    "lux": "dd00f6d258d80b6684a0b9402d7124e5c18ef42f",
+    "waxtap": "ca2f94ada5fed56d6ba94d5eda6447daf5333a5b",
+    "whisper_cpp": "b028db2ee0a4cba654c1699b0f5400d515227365"
+  },
+  "native_links": {
+    "probe": [
+      "/usr/lib/libSystem.B.dylib (compatibility version 0.0.0, current version 0.0.0)",
+      "/usr/lib/libresolv.9.dylib (compatibility version 0.0.0, current version 0.0.0)",
+      "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 0.0.0, current version 0.0.0)",
+      "/System/Library/Frameworks/Security.framework/Versions/A/Security (compatibility version 0.0.0, current version 0.0.0)"
+    ],
+    "whisper": [
+      "/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.0.0)",
+      "/System/Library/Frameworks/Accelerate.framework/Versions/A/Accelerate (compatibility version 1.0.0, current version 4.0.0)",
+      "/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 2200.27.0)"
+    ]
+  },
+  "model": {
+    "name": "tiny.en",
+    "bytes": 77704715,
+    "sha256": "921e4cf8686fdd993dcd081a5da5b6c365bfde1162e72b08d75ac75289920b1f"
+  },
+  "frame": {
+    "source_time_seconds": 160.2,
+    "bytes": 48357,
+    "sha256": "b3a69b52d3a13111be3ef6893d4b8b068b7d452258884da8d865253ce61afe75",
+    "visual_review": "legible 1280x720 presentation frame with speaker inset; same substantive slide as sample frame 6"
+  },
+  "limits": [
+    "not a clean-machine test",
+    "CPU ASR smoke only; model quality not benchmarked",
+    "download profile stability not established"
+  ]
+}

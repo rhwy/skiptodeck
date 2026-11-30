@@ -1,0 +1,7 @@
+.DS_Store
+.codebase-memory/
+bin/
+output/
+.cache/
+*.log
+spikes/native-discovery/native-discovery

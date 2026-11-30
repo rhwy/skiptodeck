@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 3,
+  "videoId": "JNexz3Tbiu8",
+  "title": "Build the Workshop Before the Software Factory — Armin Ronacher, Earendil",
+  "client": "VISIONOS",
+  "durationSeconds": 1196,
+  "bestAudioItag": 251,
+  "format_count": 105,
+  "selected_format_candidates": [
+    {
+      "itag": 251,
+      "codec": "opus",
+      "mimeType": "audio/webm; codecs=\"opus\"",
+      "extension": "webm",
+      "bitrate": 141063,
+      "averageBitrate": 114381,
+      "sampleRate": 48000,
+      "channels": 2,
+      "audioQuality": "medium",
+      "language": "en-US",
+      "audioTrackId": "en-US.4",
+      "isOriginal": "yes",
+      "isDrc": "no",
+      "contentLength": 17095532,
+      "durationSeconds": 1195.681
+    }
+  ]
+}

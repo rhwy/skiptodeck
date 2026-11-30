@@ -1,0 +1,20 @@
+{
+    "programs": [
+
+    ],
+    "stream_groups": [
+
+    ],
+    "streams": [
+        {
+            "codec_name": "av1",
+            "codec_type": "video",
+            "width": 1280,
+            "height": 720
+        }
+    ],
+    "format": {
+        "duration": "1195.627767",
+        "size": "33667910"
+    }
+}

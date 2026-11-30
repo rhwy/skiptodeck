@@ -1,0 +1,63 @@
+{
+  "engine_commit": "b028db2ee0a4cba654c1699b0f5400d515227365",
+  "model": "tiny.en",
+  "model_sha256": "921e4cf8686fdd993dcd081a5da5b6c365bfde1162e72b08d75ac75289920b1f",
+  "input": "sample source audio at 12.9 seconds, 60-second excerpt, 16kHz mono PCM",
+  "input_duration_ms": 60000,
+  "segments": [
+    {
+      "timestamps": {
+        "from": "00:00:00,000",
+        "to": "00:00:10,160"
+      },
+      "offsets": {
+        "from": 0,
+        "to": 10160
+      }
+    },
+    {
+      "timestamps": {
+        "from": "00:00:10,960",
+        "to": "00:00:27,080"
+      },
+      "offsets": {
+        "from": 10960,
+        "to": 27080
+      }
+    },
+    {
+      "timestamps": {
+        "from": "00:00:27,720",
+        "to": "00:00:38,320"
+      },
+      "offsets": {
+        "from": 27720,
+        "to": 38320
+      }
+    },
+    {
+      "timestamps": {
+        "from": "00:00:39,880",
+        "to": "00:00:53,520"
+      },
+      "offsets": {
+        "from": 39880,
+        "to": 53520
+      }
+    },
+    {
+      "timestamps": {
+        "from": "00:00:53,960",
+        "to": "00:00:59,960"
+      },
+      "offsets": {
+        "from": 53960,
+        "to": 59960
+      }
+    }
+  ],
+  "unknown_markers": 0,
+  "engine_reported_total_ms": 4153.91,
+  "runtime_path": "/nonexistent",
+  "quality_verdict": "not evaluated against a manually corrected reference"
+}
