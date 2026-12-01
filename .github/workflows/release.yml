@@ -1,0 +1,35 @@
+name: Publish versioned distributions
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing version tag to release (for example v0.2.0)
+        required: true
+permissions:
+  contents: read
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      CGO_ENABLED: '0'
+      GH_TOKEN: ${{ github.token }}
+      RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: ./scripts/test.sh
+      - name: Build versioned CLI and skill archives
+        run: |
+          case "$RELEASE_TAG" in v[0-9]*.[0-9]*.[0-9]*) ;; *) exit 2 ;; esac
+          ./scripts/build-release.sh --version "${RELEASE_TAG#v}"
+      - name: Publish release assets
+        run: gh release create "$RELEASE_TAG" --verify-tag --generate-notes --title "SkipToDeck $RELEASE_TAG" dist/releases/*

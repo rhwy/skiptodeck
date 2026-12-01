@@ -1,24 +1,37 @@
-# Sliders
+# SkipToDeck
 
-Sliders is a compiled Go CLI for extracting presentation slides and timed transcripts, with a separate workflow for an AI assistant or configured model endpoint to turn those materials into readable notes. The local test build uses native FFmpeg/ffprobe and optional whisper.cpp, without Python or yt-dlp.
+Turn video presentations into illustrated reading notes. SkipToDeck is a native Go CLI that extracts slides and timed speech, writes readable Markdown, and renders portable HTML. The bundled `video-to-slides` skill helps an assistant produce a clearer summary from the same source material.
 
 ```sh
-./scripts/run-youtube.sh "https://www.youtube.com/watch?v=JNexz3Tbiu8"
+./scripts/run-youtube.sh 'https://www.youtube.com/watch?v=JNexz3Tbiu8' --focus top-right
 ```
 
-Open `output/VIDEO_ID/derived/notes.md`. It is labeled source text until you supply a rewrite through the included skill or optional model endpoint. For local speech recognition, explicitly run `./scripts/setup-native.sh base.en`. See [the complete test guide](docs/testing.md) for all modes, setup requirements, model rewriting and expected outputs.
+Open `output/VIDEO_ID/derived/notes.html`. The same folder contains `transcript.md` (source speech in timed paragraphs) and `notes.md`. No AI account is needed. The source transcript retains caption/ASR errors; tidying whitespace and timing does not turn it into an editorial rewrite.
 
-For slides in the upper-right area, add `--focus top-right`. Other corner presets are `top-left`, `bottom-left` and `bottom-right`; they restrict comparison to that quarter and keep the saved full-frame images. Custom `--include` rectangles remain available for other layouts.
+The application needs no Python, pip, yt-dlp, or Go runtime. Video extraction uses separate native **FFmpeg/ffprobe**. Local speech recognition additionally uses **whisper.cpp and a model** when captions are unavailable. For native ASR setup from this checkout, run `./scripts/setup-native.sh base.en`.
 
-The initial requirements preserve the successful image, timestamp, and Markdown workflow demonstrated by yt-slide-mark while making transcript quality, source preservation, and reuse by skills explicit.
+```sh
+./scripts/build.sh                         # bin/skiptodeck; bin/sliders compatibility copy
+./bin/skiptodeck html notes.md --template reader
+./bin/skiptodeck html summary.md --template studio --output summary.html
+./bin/skiptodeck templates --export my-templates
+./bin/skiptodeck html notes.md --template my-templates/reader.html
+./scripts/build-release.sh                 # six OS/CPU targets; CLI + bundled skill
+./scripts/install.sh --source dist/releases
+./scripts/install-skill.sh --source dist/releases
+./scripts/build-site.sh                    # dist/site, including downloads and examples
+./scripts/preview-site.sh                  # local Pages-style preview; no Python/Node
+```
 
-- [Initial requirements](docs/requirements.md)
-- [Run and test the CLI](docs/testing.md)
-- [Assistant rewrite skill](skills/sliders/SKILL.md)
-- [Mission and implementation discovery](docs/discovery.md)
+Three embedded responsive layouts—**Reader**, **Studio**, **Paper**—show slide images on the left and their corresponding text on the right. Local raster images embed by default for a single-file HTML result. Timestamped Markdown from an assistant or another editor works too. Custom Go HTML templates are supported.
+
+The CLI and bundled skill distributions target macOS, Linux and Windows, each on amd64 and arm64. Build outputs, media and model weights stay out of Git. [Distribution and installation](docs/distribution.md) covers user-bin/PATH installation, Windows, checksums, skill packaging, custom templates and GitHub Pages setup.
+
+- [Run and test the extraction CLI](docs/testing.md)
+- [Bundled assistant skill](skills/video-to-slides/SKILL.md)
+- [Initial requirements](docs/requirements.md) and [reference analysis](docs/reference-analysis.md)
+- [SDLC register](docs/sdlc/README.md) and [presentation/distribution change](docs/sdlc/changes/CHG-004.md)
 - [Native feasibility analysis](docs/sdlc/06-system-analysis.md)
-- [SDLC register and working sequence](docs/sdlc/README.md)
-- [Reference analysis and sources](docs/reference-analysis.md)
-- [Existing sample](samples/build-the-workshop-before-the-software-factory-armin-ronacher-earendil/build-the-workshop-before-the-software-factory-armin-ronacher-earendil.md)
+- [Supplied reference sample](samples/build-the-workshop-before-the-software-factory-armin-ronacher-earendil/build-the-workshop-before-the-software-factory-armin-ronacher-earendil.md)
 
-Status: local feature test build 0.1.1, 1 December 2026. [Implementation and verification evidence](docs/sdlc/07-10-local-build.md) records the tested scope. The [earlier probe](spikes/native-discovery/README.md) remains available as discovery history. Clean-machine redistribution, broader accuracy benchmarks and user validation remain pending.
+Version 0.2.0. Local execution and cross-compilation evidence are recorded separately from hosted CI execution and public deployment. The repository origin is `https://github.com/rhwy/skiptodeck.git`.

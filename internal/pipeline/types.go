@@ -2,7 +2,8 @@ package pipeline
 
 import "time"
 
-const Version = "0.1.1"
+var Version = "0.2.0"
+
 const Schema = 1
 
 type Config struct {

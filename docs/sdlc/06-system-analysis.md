@@ -99,3 +99,13 @@ See EV01–EV10 in the [evidence index](../evidence/discovery/README.md). The pr
 ### Human approval
 
 Discovery was authorized by U04. The analysis recommends a native path with explicit reliability and packaging limits. A Prove gate cannot yet be requested: architecture/design, broader reliability evidence, packaging proof and agreed quality results are missing. Further authorized discovery does not require an additional approval step; accepting the architecture and residual risks remains a human decision.
+
+## U07 / SA presentation and distribution update
+
+**C08 (R14/R15):** formatted source Markdown and embedded HTML generation are feasible inside the pure-Go application. Evidence: source-retention/timing and AST association tests, all three layouts, custom templates, raw-HTML suppression, portable local images and actual sample conversion. This does not claim improved transcript recognition accuracy; AI summaries remain a distinct authored artifact.
+
+**C09 (R16/R17):** one application executable per target contains conversion/templates/skill installation without Python. Native engines and models are deliberately external. Six-target cross-compilation, archive metadata/checksums and macOS arm64 isolated installation are bounded evidence; native Linux/Windows and clean-machine execution remain pending hosted CI/user trials. Mac binaries are unsigned and not notarized. Reproducibility requires the same compiler, module contents, source, target and version.
+
+**C10 (R18/R19):** static Pages-compatible distribution works locally with project-relative URLs and real downloadable artifacts; the specified origin is configured. Browser checks assess local responsiveness/download mapping, not availability of a public website. GitHub Actions files specify build/test/deploy/release behavior. A hosted run, repository Pages source setting and subsequent public deployment remain unobserved until a push. No automatic broad acquisition reliability, semantic quality or public release qualification is inferred.
+
+See [DIST-001](08-distribution.md) for executable checks, observed outcomes and outstanding evidence. U07 propagates through REQ-001, ARCH-001, DESIGN-001, implementation, verification, transition docs, the bundled skill and distribution site.

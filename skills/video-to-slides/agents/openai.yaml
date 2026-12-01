@@ -1,0 +1,4 @@
+interface:
+  display_name: "Video to Slides"
+  short_description: "Turn talks into illustrated Markdown and HTML notes"
+  default_prompt: "Use $video-to-slides to extract this presentation, create source-grounded summarized Markdown, and render it as HTML."

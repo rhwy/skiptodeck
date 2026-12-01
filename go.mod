@@ -2,7 +2,10 @@ module sliders.local/sliders
 
 go 1.26.0
 
-require github.com/kkdai/youtube/v2 v2.10.8
+require (
+	github.com/kkdai/youtube/v2 v2.10.8
+	github.com/yuin/goldmark v1.7.13
+)
 
 require (
 	github.com/bitly/go-simplejson v0.5.1 // indirect

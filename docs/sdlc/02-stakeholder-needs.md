@@ -21,3 +21,7 @@ Impact: requirements, Processes 3–10, source and scripts; CHG-002 records prop
 ## Respond
 
 Implement NEED01–NEED04 and document exact commands and limitations. Tests and live evidence determine build readiness; user evaluation determines fitness for purpose. No production deployment, external publication or acceptance of unmeasured quality targets is authorized or claimed.
+
+## U07 — presentation and distribution, 1 December 2026
+
+The user reports focused comparison reduced their test from 60+ selections to about 50 and calls that good enough. This is acceptance of the observed focused behavior for their test, not a measured general precision/recall result. They authorize the eight-part presentation/distribution implementation in [CHG-004](changes/CHG-004.md): readable timed source Markdown, three HTML layouts/custom conversion, native application distributions, user installation, bundled `video-to-slides` skill, static distribution site, Actions and the specified origin. Pushing and actual hosted publication were not requested. Source and AI summary Markdown must always remain available independently of HTML.

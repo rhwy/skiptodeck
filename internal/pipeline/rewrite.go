@@ -220,7 +220,25 @@ func RewriteModel(ctx context.Context, root string, c ModelConfig) error {
 	os.Remove(tmp)
 	return nil
 }
+
+// Render always preserves a basic source transcript, even when edited notes are requested.
 func Render(root, rewritePath, output string) error {
+	source := filepath.Join(root, "derived/transcript.md")
+	if rewritePath != "" && output != "" {
+		a, _ := filepath.Abs(output)
+		b, _ := filepath.Abs(source)
+		if a == b {
+			return fmt.Errorf("edited output cannot overwrite derived/transcript.md")
+		}
+	}
+	if err := renderMarkdown(root, "", source); err != nil {
+		return err
+	}
+	return renderMarkdown(root, rewritePath, output)
+}
+
+func renderMarkdown(root, rewritePath, output string) error {
+
 	root, absErr := filepath.Abs(root)
 	if absErr != nil {
 		return absErr
@@ -263,10 +281,7 @@ func Render(root, rewritePath, output string) error {
 	}
 	emit := func(u Unit) {
 		if written == nil {
-			for _, s := range u.Primary {
-				b.WriteString(s.Text + " ")
-			}
-			b.WriteString("\n\n")
+			writeTimedParagraphs(&b, u.Primary, m.Source)
 			return
 		}
 		v := byUnit[u.ID]
@@ -339,4 +354,34 @@ func Render(root, rewritePath, output string) error {
 		m.Stages["rewrite"] = "complete"
 	}
 	return save(root, m)
+}
+
+// Keep complete cues in chronological groups; this is formatting, never editorial inference.
+func writeTimedParagraphs(b *strings.Builder, segments []Segment, source string) {
+	var words []string
+	var start, end int64
+	flush := func() {
+		if len(words) == 0 {
+			return
+		}
+		stamp := FormatTime(start)
+		if strings.HasPrefix(source, "https://www.youtube.com/") {
+			fmt.Fprintf(b, "[%s](%s&t=%d) %s\n\n", stamp, source, start/1000, strings.Join(words, " "))
+		} else {
+			fmt.Fprintf(b, "**%s** %s\n\n", stamp, strings.Join(words, " "))
+		}
+		words = nil
+	}
+	escape := strings.NewReplacer("\\", "\\\\", "*", "\\*", "_", "\\_", "[", "\\[", "]", "\\]", "<", "&lt;", ">", "&gt;", "`", "\\`")
+	for _, cue := range segments {
+		if len(words) > 0 && (cue.StartMS-start >= 20000 || cue.StartMS-end >= 1500 || len(words) >= 65) {
+			flush()
+		}
+		if len(words) == 0 {
+			start = cue.StartMS
+		}
+		words = append(words, strings.Fields(escape.Replace(cue.Text))...)
+		end = cue.EndMS
+	}
+	flush()
 }

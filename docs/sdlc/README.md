@@ -1,22 +1,22 @@
 # Sliders lifecycle register
 
-The project follows the 14-process SDLC from the `sdlc-ai-delivery` skill. Begin with [DISC-001](../discovery.md). U05 now authorizes the complete local test build, recorded in [NEED-001](02-stakeholder-needs.md) and [CHG-002](changes/CHG-002.md). Implementation authorization is distinct from accepting unmeasured quality or approving a production release.
+The project follows the 14-process SDLC from the `sdlc-ai-delivery` skill. Begin with [DISC-001](../discovery.md). U07 now extends the local test build with presentation and distribution (see [CHG-004](changes/CHG-004.md) and [DIST-001](08-distribution.md)); U05 authorized the complete local test build, recorded in [NEED-001](02-stakeholder-needs.md) and [CHG-002](changes/CHG-002.md). Implementation authorization is distinct from accepting unmeasured quality or approving a production release.
 
 | Process | Primary artifact | Current status |
 | --- | --- | --- |
 | 1 Business or Mission Analysis | [DISC-001](../discovery.md) | Discovery recorded; proposed mission measures await review |
-| 2 Stakeholder Needs and Requirements Definition | [NEED-001](02-stakeholder-needs.md) | U05 local implementation scope recorded |
-| 3 System Requirement Definition | [REQ-001](03-local-contract.md) and [initial requirements](../requirements.md) | Local assertions RC01–RC07 defined; release thresholds pending |
-| 4 Architecture Definition | [ARCH-001](04-architecture.md) | Native local candidate implemented within U05 scope |
+| 2 Stakeholder Needs and Requirements Definition | [NEED-001](02-stakeholder-needs.md) | U05 implementation and U07 presentation/distribution scope recorded |
+| 3 System Requirement Definition | [REQ-001](03-local-contract.md) and [initial requirements](../requirements.md) | RC01–RC13 defined; presentation/distribution assertions added |
+| 4 Architecture Definition | [ARCH-001](04-architecture.md) | Native candidate and U07 presentation/distribution extension implemented |
 | 5 Design Definition | [DESIGN-001](05-design.md) | Components and behavioral checks defined |
 | 6 System Analysis | [SA-001](06-system-analysis.md) | Discovery claims assessed with explicit limits; human verdict review pending |
-| 7 Implementation | [Local build record](07-10-local-build.md) | Compiled CLI, scripts and skill implemented |
-| 8 Integration | [Local build record](07-10-local-build.md) | Caption, ASR and imported-slide workflows exercised |
-| 9 Verification | [Local build record](07-10-local-build.md) | Behavioral tests, native build and live evidence recorded; broad benchmarks open |
-| 10 Transition | [Test guide](../testing.md) and [build record](07-10-local-build.md) | Local user-test handoff ready; redistribution not qualified |
-| 11 Validation | [Local build record](07-10-local-build.md) | Awaiting the user's fitness-for-purpose evaluation |
+| 7 Implementation | [Local build record](07-10-local-build.md), [DIST-001](08-distribution.md) | CLI, converter, layouts, installers, bundled skill and static site implemented |
+| 8 Integration | [Local build record](07-10-local-build.md), [DIST-001](08-distribution.md) | Native workflows, local installation and cross-platform packages exercised |
+| 9 Verification | [Local build record](07-10-local-build.md), [DIST-001](08-distribution.md) | Tests, archive checksums, isolated installation and browser evidence recorded; hosted checks pending |
+| 10 Transition | [Installation guide](../distribution.md) and [DIST-001](08-distribution.md) | CLI/skill packages and static site locally verified; hosted deployment pending |
+| 11 Validation | [Local build record](07-10-local-build.md) | User accepts focused selection for their test; new presentation/distribution trial pending |
 | 12 Operation | Future KPI readings and incidents | Not started |
-| 13 Maintenance | [CHG-001](changes/CHG-001.md), [CHG-002](changes/CHG-002.md), [CHG-003](changes/CHG-003.md) | Local changes traced; corner focus implemented after U06 user feedback |
+| 13 Maintenance | [CHG-001](changes/CHG-001.md), [CHG-002](changes/CHG-002.md), [CHG-003](changes/CHG-003.md), [CHG-004](changes/CHG-004.md) | Focus and U07 presentation/distribution changes traced |
 | 14 Disposal | Proposed RET01–RET03 in DISC-001 | Criteria drafted; no retirement decision |
 
 ## Working sequence
@@ -38,3 +38,5 @@ The project follows the 14-process SDLC from the `sdlc-ai-delivery` skill. Begin
 | Disposal | 14 | Retirement criteria met and human authorization | Not applicable |
 
 U05 authorizes the local implementation/test handoff while formal release gates remain pending. The next evidence is the user's trial of the complete workflow, followed by any requirement/design changes and the outstanding accuracy and clean-install benchmarks. No production transition or unmeasured quality acceptance is claimed.
+
+U07 presentation/distribution implementation and local verification are complete in [DIST-001](08-distribution.md). The next user trial covers the new layouts, installation and bundled summary skill. Cross-built targets and configured Actions do not replace native foreign-OS execution or a successful hosted deployment.

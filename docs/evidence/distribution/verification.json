@@ -1,0 +1,143 @@
+{
+  "artifact_id": "EV-DIST-001",
+  "date": "2026-12-01",
+  "tool_version": "0.2.0",
+  "build_host": "darwin/arm64",
+  "go": "go1.26.1",
+  "cross_compilation": {
+    "targets": [
+      "darwin/amd64",
+      "darwin/arm64",
+      "linux/amd64",
+      "linux/arm64",
+      "windows/amd64",
+      "windows/arm64"
+    ]
+  },
+  "archives": [
+    {
+      "name": "skiptodeck_darwin_amd64.tar.gz",
+      "kind": "cli",
+      "os": "darwin",
+      "arch": "amd64",
+      "sha256": "313703245793432ffbea0c0534ab39eaf6215f3cc1b73ede149180780a5d04d3",
+      "bytes": 6696597
+    },
+    {
+      "name": "skiptodeck_darwin_arm64.tar.gz",
+      "kind": "cli",
+      "os": "darwin",
+      "arch": "arm64",
+      "sha256": "a7dbcdebf94d708daa0f964e5f93d16671d9f12eb853c6d00daeaa738c2c527a",
+      "bytes": 6245259
+    },
+    {
+      "name": "skiptodeck_linux_amd64.tar.gz",
+      "kind": "cli",
+      "os": "linux",
+      "arch": "amd64",
+      "sha256": "651a9f05222bf9fe3d52db2e9680155c0eb2689f1988cc0d70c1eb34e2524e5f",
+      "bytes": 6601111
+    },
+    {
+      "name": "skiptodeck_linux_arm64.tar.gz",
+      "kind": "cli",
+      "os": "linux",
+      "arch": "arm64",
+      "sha256": "079c47357d65b442ff5232bde68ce4d199f64a4506dbf50682a5c5f4531dda43",
+      "bytes": 6023496
+    },
+    {
+      "name": "skiptodeck_windows_amd64.zip",
+      "kind": "cli",
+      "os": "windows",
+      "arch": "amd64",
+      "sha256": "b12b1d06c4fe5344ec67e1f44b75a317eedeff9058d663e442fd4992f03b5adc",
+      "bytes": 6792903
+    },
+    {
+      "name": "skiptodeck_windows_arm64.zip",
+      "kind": "cli",
+      "os": "windows",
+      "arch": "arm64",
+      "sha256": "aef45ead4795caba65c752306c52655e89a807bf2ce4eda641a1fc808e91e9fb",
+      "bytes": 6105431
+    },
+    {
+      "name": "video-to-slides_darwin_amd64.zip",
+      "kind": "skill",
+      "os": "darwin",
+      "arch": "amd64",
+      "sha256": "9f80a9ddffe9318ec28d7fa9418b2d071a31b754a2c0f68b264b8350a5da6e8f",
+      "bytes": 6737448
+    },
+    {
+      "name": "video-to-slides_darwin_arm64.zip",
+      "kind": "skill",
+      "os": "darwin",
+      "arch": "arm64",
+      "sha256": "84f253bd027b87eb8c7482011702a48d607602c4daef0c0af06de963592c7243",
+      "bytes": 6278655
+    },
+    {
+      "name": "video-to-slides_linux_amd64.zip",
+      "kind": "skill",
+      "os": "linux",
+      "arch": "amd64",
+      "sha256": "67f78a28361eb09f463808391bfb081cdbd9434122d35a96c226ceca17a9a783",
+      "bytes": 6644934
+    },
+    {
+      "name": "video-to-slides_linux_arm64.zip",
+      "kind": "skill",
+      "os": "linux",
+      "arch": "arm64",
+      "sha256": "1c638c87a3573b364cca786bc68de2cfe639157b0b9b698ce85bcf831b68a5ab",
+      "bytes": 6057357
+    },
+    {
+      "name": "video-to-slides_windows_amd64.zip",
+      "kind": "skill",
+      "os": "windows",
+      "arch": "amd64",
+      "sha256": "f7a97126377811934fb0cf1833a0bcaf58d417e798faad9595b23ccd70c0b041",
+      "bytes": 6802927
+    },
+    {
+      "name": "video-to-slides_windows_arm64.zip",
+      "kind": "skill",
+      "os": "windows",
+      "arch": "arm64",
+      "sha256": "be522f63b0a0a8a357e6096a05ded35847ab0b0203799d25d426c85475551876",
+      "bytes": 6115455
+    }
+  ],
+  "checks": {
+    "unit_integration_vet_shell": "pass",
+    "archive_checksums": "12/12 verified",
+    "binary_formats": "Mach-O x86-64/ARM64; ELF x86-64/AArch64 without PT_INTERP; PE x86-64/ARM64",
+    "reproducibility": "macOS arm64 CLI + skill repeated build byte-identical",
+    "isolated_installation": "CLI, skill, managed upgrades, source-profile PATH, spaced/quoted paths, checksum rejection, unmanaged-skill refusal",
+    "skill_validation": "quick_validate.py passed (development check only; not a delivered/build/runtime dependency)",
+    "workflow_validation": "actionlint v1.7.7 exit 0",
+    "site_http": "12/12 downloads HTTP 200 under /skiptodeck/",
+    "browser": "1440x1000 and 390x844, no horizontal overflow; layout tabs/platform selection checked"
+  },
+  "sample": {
+    "video_id": "JNexz3Tbiu8",
+    "slides": 20,
+    "transcript_segments": 603,
+    "command": "./scripts/run-youtube.sh URL --focus top-right --json",
+    "outcome": "complete; slide cache reused, captions fetched, source Markdown and HTML emitted",
+    "warning": "trailing transcript gap 1178703–1196000ms"
+  },
+  "not_observed": [
+    "Hosted GitHub Actions run",
+    "Native Windows/Linux execution",
+    "Public Pages/Release publication",
+    "Clean-machine prerequisites installation",
+    "New AI summary semantic acceptance"
+  ],
+  "remote": "https://github.com/rhwy/skiptodeck.git",
+  "pushed": false
+}

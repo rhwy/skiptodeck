@@ -10,6 +10,7 @@ import (
 	"os/exec"
 	"os/signal"
 	"path/filepath"
+	"sliders.local/sliders/internal/presentation"
 	"strings"
 	"syscall"
 	"time"
@@ -35,7 +36,7 @@ func main() {
 }
 func run(ctx context.Context, args []string) int {
 	if len(args) == 0 || args[0] == "--help" || args[0] == "help" {
-		fmt.Println("Sliders " + p.Version + "\nCommands: run/extract SOURCE [options], prepare BUNDLE, rewrite BUNDLE, validate BUNDLE, render BUNDLE, doctor, clean-cache BUNDLE\nOptions may precede or follow SOURCE/BUNDLE. Use COMMAND --help for details.")
+		fmt.Println("SkipToDeck " + p.Version + "\nCommands: run/extract SOURCE [options], prepare BUNDLE, rewrite BUNDLE, validate BUNDLE, render BUNDLE, doctor, clean-cache BUNDLE, html FILE.md, templates, install, install-skill\nOptions may precede or follow SOURCE/BUNDLE. Use COMMAND --help for details.")
 		return 0
 	}
 	if args[0] == "--version" {
@@ -43,6 +44,9 @@ func run(ctx context.Context, args []string) int {
 		return 0
 	}
 	cmd := args[0]
+	if cmd == "html" || cmd == "templates" || cmd == "install" || cmd == "install-skill" {
+		return presentationCommand(cmd, args[1:])
+	}
 	switch cmd {
 	case "run", "extract", "prepare", "rewrite", "validate", "render", "doctor", "clean-cache":
 	default:
@@ -61,11 +65,17 @@ func run(ctx context.Context, args []string) int {
 	var cfg p.Config
 	var inc, exc list
 	var rewrite, input, output, endpoint, model, keyEnv string
-	var images, jsonMode bool
+	var images, jsonMode, makeHTML bool
+	var layout string
 	var contextSeconds float64
 	var words int
 	fs.BoolVar(&jsonMode, "json", false, "print one machine-readable result to stdout")
+	if cmd == "run" || cmd == "render" || cmd == "rewrite" {
+		fs.BoolVar(&makeHTML, "html", true, "also produce HTML alongside the Markdown")
+		fs.StringVar(&layout, "template", "reader", "reader, studio, paper, or custom HTML template file")
+	}
 	if cmd == "run" || cmd == "extract" {
+
 		fs.StringVar(&cfg.Out, "out", "output", "base output directory")
 		fs.StringVar(&cfg.Only, "only", "all", "all, slides, transcript")
 		fs.BoolVar(&cfg.Force, "refresh", false, "refresh slides/transcript while retaining verified cached media")
@@ -222,7 +232,19 @@ func run(ctx context.Context, args []string) int {
 			result["bundle"] = pos
 		}
 	}
+	if err == nil && makeHTML && (cmd != "run" || cfg.Only == "all") {
+		md := output
+		if md == "" {
+			md = filepath.Join(pos, "derived/notes.md")
+		}
+		html := strings.TrimSuffix(md, filepath.Ext(md)) + ".html"
+		phase = "render"
+		err = presentation.Convert(md, html, presentation.Options{Template: layout, EmbedImages: true})
+		result["markdown"] = md
+		result["html"] = html
+	}
 	code := 0
+
 	if err != nil {
 		if phase != "" {
 			result["failed_stage"] = phase

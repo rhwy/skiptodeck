@@ -413,3 +413,36 @@ func TestFocusDetectSkipsSpeakerOnlyFrameAndSavesFullImages(t *testing.T) {
 		t.Fatalf("saved image was cropped: %+v", imageInfo)
 	}
 }
+
+func TestTimedSourceAlwaysSurvivesEditedRender(t *testing.T) {
+	root := fixture(t)
+	if e := Render(root, "", ""); e != nil {
+		t.Fatal(e)
+	}
+	path := filepath.Join(root, "derived/transcript.md")
+	original, e := os.ReadFile(path)
+	if e != nil {
+		t.Fatal(e)
+	}
+	if !strings.Contains(string(original), "0:00") {
+		t.Fatalf("missing speech timestamps: %s", original)
+	}
+	w := goodRewrite(t, root)
+	rewrite := filepath.Join(root, "edited.json")
+	writeJSON(rewrite, w)
+	if e = Render(root, rewrite, ""); e != nil {
+		t.Fatal(e)
+	}
+	after, _ := os.ReadFile(path)
+	if string(after) != string(original) {
+		t.Fatal("edited notes overwrote source")
+	}
+	if e = Render(root, rewrite, path); e == nil {
+		t.Fatal("allowed edited source overwrite")
+	}
+	var b strings.Builder
+	writeTimedParagraphs(&b, []Segment{{StartMS: 0, EndMS: 1000, Text: "first *claim*"}, {StartMS: 2500, EndMS: 3500, Text: "second claim"}}, "local")
+	if !strings.Contains(b.String(), "**0:02** second claim") || !strings.Contains(b.String(), `first \*claim\*`) {
+		t.Fatal(b.String())
+	}
+}

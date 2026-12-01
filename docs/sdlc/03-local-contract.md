@@ -21,3 +21,11 @@ U06/S10 extends RC02 with four `--focus` quadrant presets. Each compares half th
 ## Respond
 
 Unit/integration checks judge RC01–RC07. The three-talk slide precision/recall, agreed WER/term thresholds, clean-machine redistribution and human semantic fidelity remain release/user-validation criteria, not automatic claims of this local build. Direct model HTTP calls are opt-in and require a configured endpoint/model; extraction never calls a model endpoint.
+
+## U07 presentation/distribution contract
+
+[CHG-004](changes/CHG-004.md) defines R14–R19. **RC08 / R14:** successful source/edited rendering always writes `derived/transcript.md`, with complete source cues in chronological timed paragraphs, and retains basic `notes.md` without AI. **RC09 / R15:** `html FILE.md` accepts heading-led or image-led timestamped Markdown; Reader/Studio/Paper use desktop slide-left/text-right rows and mobile stacking. Local raster images embed by default; custom Go HTML template paths and exported starters are supported. Conversion never overwrites its Markdown input.
+
+**RC10 / R16:** build six explicit macOS/Linux/Windows amd64/arm64 targets with CGO disabled. Keep native external dependencies explicit. **RC11 / R17:** produce CLI and platform-specific bundled skill archives with executable permissions, notices, deterministic metadata and verified SHA-256. Install into user-selected directories, default user bin/skills locations, configure PATH through platform installers, and support managed upgrades. **RC12 / R18:** static build includes real examples, both distribution families and relative URLs; CI defines native checks, build artifacts, Pages deployment and tagged releases. **RC13 / R19:** configure the specified remote without pushing.
+
+Verification must distinguish cross-built executable formats from native OS execution, isolated installation from clean-machine testing, and configured workflows from successful hosted runs. User-authored custom templates are trusted inputs; remote images remain remote and are never fetched implicitly.

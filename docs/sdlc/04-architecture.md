@@ -19,3 +19,11 @@ The bundle is the integration boundary. No database or service is required. Nati
 ## Respond
 
 Build the Go application with CGO disabled. Keep native ASR setup outside normal extraction. Preserve source/derived separation and partial manifests. Validate via RC01–RC07 and live sample execution before reporting the test build ready. Clean-target distribution remains outside the demonstrated architecture evidence.
+
+## U07 architecture extension — 0.2.0
+
+The public command is `skiptodeck`; source module/entry point names stay compatible. `internal/presentation` adds Goldmark v1.7.13 (pure Go) and three embedded `html/template` documents. It reads Markdown independently of the acquisition bundle, groups images/times/prose into ordered sections and emits offline HTML. `internal/install` copies the current executable or materializes embedded skill instructions/templates plus that executable. The installable skill is embedded via `skills/embed.go`; no external instruction files are needed beside the application to install it.
+
+`cmd/dist` cross-compiles the six targets, packages CLI/skill archives and gathers exact compiled dependency notices. `cmd/site` assembles source static files, rendered examples, installers and all distributable assets into `dist/site`. This keeps first-push Pages downloads independent of a first tagged Release. `.github/workflows/build.yml` specifies native validation and Pages; `release.yml` specifies tagged release publication. The shell/PowerShell installers download or use local artifacts, verify checksums, invoke offline install commands and configure user PATH.
+
+This supersedes the earlier repository-only skill/renderer boundary for distribution. FFmpeg/ffprobe and optional whisper.cpp/weights remain external. Graph indexing/search/snippets became available during this change and were used for discovery; the earlier graph-unavailable statement describes the original local candidate only. See [CHG-004](changes/CHG-004.md) and [distribution evidence](08-distribution.md).

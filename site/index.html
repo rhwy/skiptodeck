@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Turn video presentations into illustrated reading notes. A native CLI and bundled AI skill, with timestamped Markdown and portable HTML."
+    />
+    <title>SkipToDeck — A talk, at your own pace.</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="nav">
+      <a class="wordmark" href="./" aria-label="SkipToDeck home"
+        ><svg width="23" height="25" viewBox="0 0 23 25" aria-hidden="true">
+          <path
+            d="M1 1h16v16H1zM6 6h16v18H6z"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          />
+          <path d="m11 10 7 4-7 4z" fill="currentColor" /></svg
+        >SkipToDeck<span class="release">native CLI + AI skill</span></a
+      >
+      <nav aria-label="Main">
+        <a href="#how">How it works</a><a href="#layouts">Layouts</a
+        ><a href="https://github.com/rhwy/skiptodeck">Source</a
+        ><a class="nav-install" href="#download">Get the tool</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="dot"></span> FROM WATCHING TO UNDERSTANDING
+          </p>
+          <h1>A talk.<br />At your<br /><em>own pace.</em></h1>
+          <p class="lead">
+            Keep the slides. Keep the words.<br />Turn a presentation into
+            something<br />you can read, search, and return to.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#download">Install SkipToDeck</a
+            ><a
+              class="text-link"
+              href="examples/reader.html"
+              target="_blank"
+              rel="noopener"
+              >Read an example</a
+            >
+          </div>
+          <p class="small-note">
+            One native binary. No Python. Your files stay yours.
+          </p>
+        </div>
+        <div class="hero-demo">
+          <div class="demo-cap">
+            <span>THE OUTPUT, NOT ANOTHER PLAYER</span><span>01 / 03</span>
+          </div>
+          <div class="reading-sample">
+            <div class="sample-visual">
+              <span class="slide-index">00:25 · THE WORKFLOW</span>
+              <h2>Let the video<br />become a document.</h2>
+              <div
+                class="flow-illustration"
+                aria-label="Slides and speech become illustrated notes"
+              >
+                <div class="illustration-frame">
+                  <span></span><i></i><i></i>
+                </div>
+                <div class="illustration-text">
+                  <i></i><i></i><i></i><i></i>
+                </div>
+              </div>
+              <span class="slide-footer">SOURCE → STRUCTURE → READING</span>
+            </div>
+            <div class="sample-text">
+              <span class="timestamp">00:25</span>
+              <h3>The important parts,<br />in the same place.</h3>
+              <p>
+                Slide images sit beside the speech that belongs to them.
+                Timestamps take you back to the original moment.
+              </p>
+              <p>
+                Read the source transcript as it is, or ask your assistant to
+                turn it into a clear, illustrated summary.
+              </p>
+              <div class="sample-rule"></div>
+              <span class="sample-caption"
+                >MARKDOWN FIRST. HTML WHEN YOU WANT IT.</span
+              >
+            </div>
+          </div>
+          <p class="demo-note">
+            <span class="red-line"></span> A document you can keep. A format you
+            can change.
+          </p>
+        </div>
+      </section>
+      <section class="principles" aria-label="Features">
+        <p>
+          <strong>See the context.</strong> Full slide images, matched to
+          speech.
+        </p>
+        <p>
+          <strong>Find the moment.</strong> Every section keeps its timestamp.
+        </p>
+        <p><strong>Own the result.</strong> Plain Markdown. Portable HTML.</p>
+      </section>
+      <section id="how" class="workflow section-pad">
+        <div class="section-heading">
+          <p class="eyebrow">01 / THE WORKFLOW</p>
+          <h2>From a URL<br />to your reading list.</h2>
+          <p>
+            No AI account needed for the basics.<br />Add an assistant when you
+            want a better edit.
+          </p>
+        </div>
+        <div class="steps">
+          <article>
+            <span class="step-number">01</span>
+            <div>
+              <h3>Give it a presentation.</h3>
+              <p>
+                A YouTube URL or a local video. Focus on a corner when slides
+                share the screen with a speaker.
+              </p>
+              <pre><code>skiptodeck run 'YOUTUBE_URL' --focus top-right</code></pre>
+            </div>
+          </article>
+          <article>
+            <span class="step-number">02</span>
+            <div>
+              <h3>Get an illustrated transcript.</h3>
+              <p>
+                The tool extracts slide changes, downloads captions or uses
+                configured native ASR, then aligns the words. Read the Markdown
+                and HTML straight away.
+              </p>
+              <p class="file-note">
+                slides/ · transcript/ · derived/transcript.md ·
+                derived/notes.html
+              </p>
+            </div>
+          </article>
+          <article>
+            <span class="step-number">03</span>
+            <div>
+              <h3>Make it a better read.</h3>
+              <p>
+                The optional skill guides your assistant through a
+                source-grounded summary. Keep its Markdown and render it with
+                any of the built-in layouts—or your own.
+              </p>
+              <pre><code>skiptodeck html summary.md --template reader</code></pre>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section id="layouts" class="layouts section-pad">
+        <div class="layouts-title">
+          <div>
+            <p class="eyebrow">02 / A FORMAT THAT FITS</p>
+            <h2>Same talk.<br />Three ways to read it.</h2>
+          </div>
+          <p>
+            Slides on the left. Their words on the right.<br />Responsive on
+            mobile. Local images embedded.<br />Export a template and make it
+            your own.
+          </p>
+        </div>
+        <div class="preview-toolbar">
+          <div class="tabs" role="tablist" aria-label="Example layout">
+            <button
+              id="tab-reader"
+              class="active"
+              role="tab"
+              aria-selected="true"
+              aria-controls="layout-preview"
+              data-template="reader"
+            >
+              Reader <span>Editorial</span></button
+            ><button
+              id="tab-studio"
+              role="tab"
+              aria-selected="false"
+              aria-controls="layout-preview"
+              data-template="studio"
+            >
+              Studio <span>After dark</span></button
+            ><button
+              id="tab-paper"
+              role="tab"
+              aria-selected="false"
+              aria-controls="layout-preview"
+              data-template="paper"
+            >
+              Paper <span>Print friendly</span>
+            </button>
+          </div>
+          <a
+            id="open-example"
+            href="examples/reader.html"
+            target="_blank"
+            rel="noopener"
+            >Open full example</a
+          >
+        </div>
+        <div id="layout-preview" role="tabpanel" aria-labelledby="tab-reader">
+          <iframe
+            id="preview"
+            src="examples/reader.html"
+            title="Reader layout example"
+            loading="lazy"
+          ></iframe>
+        </div>
+        <p class="layout-foot">
+          Works with timestamped Markdown from the CLI, an assistant, or your
+          own editor. No CDN. No required hosting.
+        </p>
+      </section>
+      <section id="download" class="download section-pad">
+        <div class="download-heading">
+          <p class="eyebrow">03 / TAKE IT WITH YOU</p>
+          <h2>Your terminal.<br />Or your assistant.</h2>
+          <label for="platform">Choose your platform</label
+          ><select id="platform">
+            <option value="darwin/arm64">macOS · Apple Silicon</option>
+            <option value="darwin/amd64">macOS · Intel</option>
+            <option value="linux/amd64">Linux · x86-64</option>
+            <option value="linux/arm64">Linux · ARM64</option>
+            <option value="windows/amd64">Windows · x86-64</option>
+            <option value="windows/arm64">Windows · ARM64</option>
+          </select>
+          <p class="small-note">
+            Version <span id="version">0.2.0</span> · SHA-256 verified
+            installers<br /><a href="downloads/SHA256SUMS">Checksums</a> ·
+            <a
+              href="https://github.com/rhwy/skiptodeck/blob/main/docs/distribution.md"
+              >Installation guide</a
+            >
+          </p>
+        </div>
+        <div class="install-options">
+          <article>
+            <div class="option-label">THE CLI</div>
+            <h3>SkipToDeck</h3>
+            <p>
+              A single executable for extraction, timestamped Markdown and HTML.
+              Install it into your user bin directory and run it from anywhere.
+            </p>
+            <a
+              id="cli-download"
+              class="button primary"
+              href="downloads/manifest.json"
+              >Download CLI</a
+            >
+            <div class="command-line">
+              <code id="cli-command"
+                >See installation guide for your platform.</code
+              ><button
+                class="copy"
+                data-copy="cli-command"
+                aria-label="Copy CLI install command"
+              >
+                Copy
+              </button>
+            </div>
+          </article>
+          <article>
+            <div class="option-label">THE BUNDLED SKILL</div>
+            <h3>video-to-slides</h3>
+            <p>
+              The same native tool, packaged with an assistant workflow for
+              illustrated summaries. Always produces Markdown, followed by HTML.
+            </p>
+            <a
+              id="skill-download"
+              class="button secondary"
+              href="downloads/manifest.json"
+              >Download skill</a
+            >
+            <div class="command-line">
+              <code id="skill-command"
+                >See installation guide for your platform.</code
+              ><button
+                class="copy"
+                data-copy="skill-command"
+                aria-label="Copy skill install command"
+              >
+                Copy
+              </button>
+            </div>
+          </article>
+        </div>
+        <p class="dependency-note">
+          <strong>A small prerequisite.</strong> Extraction needs native FFmpeg
+          and ffprobe. Local speech recognition additionally needs whisper.cpp
+          and a model when captions are unavailable. These are separate
+          downloads; the HTML converter needs only the binary.
+        </p>
+        <p id="download-status" role="status" class="small-note"></p>
+        <noscript
+          ><p>
+            JavaScript is disabled. Choose a platform archive from the
+            <a href="downloads/manifest.json">download manifest</a>; use the
+            <a
+              href="https://github.com/rhwy/skiptodeck/blob/main/docs/distribution.md"
+              >installation guide</a
+            >.
+          </p></noscript
+        >
+      </section>
+      <section class="closing">
+        <p class="eyebrow">OPEN FILES. OPEN POSSIBILITIES.</p>
+        <h2>
+          The next time you need that idea,<br />you won’t need to find the
+          whole talk.
+        </h2>
+        <a href="https://github.com/rhwy/skiptodeck"
+          >Explore the source on GitHub</a
+        >
+      </section>
+    </main>
+    <footer>
+      <a class="wordmark" href="./">SkipToDeck</a>
+      <p>Built for talks worth keeping.</p>
+      <div>
+        <a href="https://github.com/rhwy/skiptodeck/issues">Feedback</a
+        ><a href="https://github.com/rhwy/skiptodeck">GitHub</a>
+      </div>
+    </footer>
+  </body>
+</html>

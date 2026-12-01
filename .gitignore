@@ -7,3 +7,6 @@ output/
 spikes/native-discovery/native-discovery
 .tools/
 /sliders
+/dist/
+site/node_modules/
+.playwright-cli/
