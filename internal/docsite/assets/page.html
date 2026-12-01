@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{.Title}} · SkipToDeck documentation</title>
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <style>
+      {{.CSS}}
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="topbar">
+      <a class="wordmark" href="../index.html"
+        >SkipToDeck<span>Documentation</span></a
+      >
+      <nav aria-label="Site">
+        <a href="index.html">Guide</a><a href="../index.html#layouts">Themes</a
+        ><a href="../index.html#download">Download</a
+        ><a href="https://github.com/rhwy/skiptodeck">GitHub</a>
+      </nav>
+    </header>
+    <div class="guide">
+      <nav class="chapters" aria-label="Documentation">
+        <p class="eyebrow">THE USER GUIDE</p>
+        {{range .Pages}}<a
+          href="{{htmlFile .File}}"
+          {{if
+          eq
+          $.File
+          .File}}aria-current="page"
+          {{end}}
+          >{{.Label}}</a
+        >{{end}}<a class="source" href="{{.File}}" download
+          >Download Markdown source</a
+        >
+      </nav>
+      <main id="content">
+        {{.Content}}
+        <footer>
+          <p>
+            Documentation built from Markdown. No external fonts or scripts.
+          </p>
+          <a
+            href="https://github.com/rhwy/skiptodeck/blob/main/docs/guide/{{.File}}"
+            >View source on GitHub</a
+          >
+        </footer>
+      </main>
+      <aside class="contents">
+        <p class="eyebrow">ON THIS PAGE</p>
+        {{range .TOC}}<a class="level-{{.Level}}" href="#{{.ID}}">{{.Title}}</a
+        >{{end}}
+      </aside>
+    </div>
+  </body>
+</html>

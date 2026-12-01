@@ -1,0 +1,50 @@
+[
+  {
+    "name": "reader",
+    "label": "Reader",
+    "mode": "light",
+    "description": "Editorial reading, warm paper and serif headings"
+  },
+  {
+    "name": "studio",
+    "label": "Studio",
+    "mode": "dark",
+    "description": "Charcoal, soft mint and a presentation-first feel"
+  },
+  {
+    "name": "paper",
+    "label": "Paper",
+    "mode": "light",
+    "description": "Compact serif reading, ready for printing"
+  },
+  {
+    "name": "solarized-light",
+    "label": "Solarized Light",
+    "mode": "light",
+    "description": "Solarized inspired warm light background and blue accents"
+  },
+  {
+    "name": "solarized-dark",
+    "label": "Solarized Dark",
+    "mode": "dark",
+    "description": "Solarized inspired deep teal with restrained cyan"
+  },
+  {
+    "name": "monokai",
+    "label": "Monokai",
+    "mode": "dark",
+    "description": "Classic charcoal, bright green and warm cream"
+  },
+  {
+    "name": "ubuntu",
+    "label": "Ubuntu",
+    "mode": "light",
+    "description": "Ubuntu inspired aubergine and orange, open and direct"
+  },
+  {
+    "name": "github",
+    "label": "GitHub",
+    "mode": "light",
+    "description": "Clean white, ink text and familiar blue links"
+  }
+]

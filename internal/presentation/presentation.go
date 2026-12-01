@@ -5,6 +5,7 @@ import (
 	"bytes"
 	"embed"
 	"encoding/base64"
+	"encoding/json"
 	"fmt"
 	"html/template"
 	"net/http"
@@ -20,10 +21,44 @@ import (
 	"github.com/yuin/goldmark/text"
 )
 
-//go:embed templates/*.html
+//go:embed templates/*
 var templates embed.FS
 
-var Names = []string{"reader", "studio", "paper"}
+type Theme struct {
+	Name        string `json:"name"`
+	Label       string `json:"label"`
+	Mode        string `json:"mode"`
+	Description string `json:"description"`
+}
+
+var Themes = loadThemes()
+var Names = func() []string {
+	var names []string
+	for _, t := range Themes {
+		names = append(names, t.Name)
+	}
+	return names
+}()
+
+func loadThemes() []Theme {
+	b, err := templates.ReadFile("templates/themes.json")
+	if err != nil {
+		panic(err)
+	}
+	var themes []Theme
+	if err = json.Unmarshal(b, &themes); err != nil {
+		panic(err)
+	}
+	return themes
+}
+func ThemeList() []map[string]string {
+	out := make([]map[string]string, 0, len(Themes))
+	for _, t := range Themes {
+		out = append(out, map[string]string{"name": t.Name, "label": t.Label, "mode": t.Mode, "description": t.Description})
+	}
+	return out
+}
+
 var clock = regexp.MustCompile(`\b(?:[0-9]{1,2}:)?[0-9]{1,2}:[0-9]{2}\b`)
 
 type Image struct {
@@ -39,24 +74,40 @@ type Section struct {
 	HTML    template.HTML
 }
 type Document struct {
+	Layout   string
 	Title    string
 	Intro    template.HTML
 	Sections []Section
 }
 type Options struct {
 	Template    string // embedded name or trusted Go html/template file
+	Layout      string // slides-left (default) or slides-right
 	EmbedImages bool
 }
 
 // Template returns a copy of an embedded template, useful as a customization starter.
 func Template(name string) ([]byte, error) {
-	for _, n := range Names {
-		if n == name {
-			return templates.ReadFile("templates/" + name + ".html")
+	for _, theme := range Themes {
+		if theme.Name != name {
+			continue
 		}
+		base, err := templates.ReadFile("templates/base.html")
+		if err != nil {
+			return nil, err
+		}
+		common, err := templates.ReadFile("templates/common.css")
+		if err != nil {
+			return nil, err
+		}
+		css, err := templates.ReadFile("templates/" + name + ".css")
+		if err != nil {
+			return nil, err
+		}
+		return []byte(strings.NewReplacer("/* THEME */", string(css), "/* COMMON */", string(common), "THEME_ID", name, "THEME_LABEL", theme.Label).Replace(string(base))), nil
 	}
-	return nil, fmt.Errorf("unknown template %q (reader, studio, paper, or a template file)", name)
+	return nil, fmt.Errorf("unknown theme %q (use themes to list built-ins, or provide a template file)", name)
 }
+
 func Export(dir string) error {
 	if err := os.MkdirAll(dir, 0755); err != nil {
 		return err
@@ -73,6 +124,13 @@ func Export(dir string) error {
 // Convert never modifies input. Local raster images are embedded by default by the CLI.
 // Markdown raw HTML is disabled. User templates are trusted executable presentation logic.
 func Convert(input, output string, opt Options) error {
+	if opt.Layout == "" {
+		opt.Layout = "slides-left"
+	}
+	if opt.Layout != "slides-left" && opt.Layout != "slides-right" {
+		return fmt.Errorf("unknown layout %q; use slides-left or slides-right", opt.Layout)
+	}
+
 	in, err := filepath.Abs(input)
 	if err != nil {
 		return err
@@ -97,6 +155,7 @@ func Convert(input, output string, opt Options) error {
 	if err != nil {
 		return err
 	}
+	doc.Layout = opt.Layout
 	if doc.Title == "" {
 		doc.Title = strings.TrimSuffix(filepath.Base(in), filepath.Ext(in))
 	}
@@ -220,8 +279,15 @@ func parse(source []byte, base, out string, inline bool) (Document, error) {
 			im.Parent().RemoveChild(im.Parent(), im)
 		}
 		// A standalone time is already shown as the row's linked timestamp.
-		if current != nil && stamp != "" {
-			plain := strings.TrimSpace(string(n.Text(source)))
+		if current != nil && stamp != "" && n.Kind() == ast.KindParagraph {
+			var visible strings.Builder
+			ast.Walk(n, func(child ast.Node, entering bool) (ast.WalkStatus, error) {
+				if text, ok := child.(*ast.Text); ok && entering {
+					visible.Write(text.Segment.Value(source))
+				}
+				return ast.WalkContinue, nil
+			})
+			plain := strings.TrimSpace(visible.String())
 			plain = strings.TrimSpace(strings.TrimPrefix(strings.ToLower(plain), "timestamp:"))
 			if plain == stamp {
 				continue

@@ -14,7 +14,7 @@ From the repository root:
 
 Open `output/VIDEO_ID/derived/notes.html`. Keep the bundle to retain relative image links in Markdown. `derived/transcript.md` always preserves the source speech, formatted into paragraphs with the first cue's timestamp. `derived/notes.md` starts as the same source rendering and can later contain a validated complete edit. The original source Markdown is retained even after edited notes are rendered. A cross-boundary cue has one primary owner; it is not duplicated on adjacent slides. Raw cue JSON and captions remain available for fine-grained timing.
 
-`run`, `render` and `rewrite` produce HTML by default; pass `--html=false` for Markdown only. `--template reader|studio|paper|PATH` selects a layout. `extract` alone remains an acquisition-only stage.
+`run`, `render` and `rewrite` produce HTML by default; pass `--html=false` for Markdown only. `--theme NAME` (`--template` is an alias) selects a built-in palette or custom file. `--layout slides-left|slides-right` selects column/reading order independently. `extract` alone remains an acquisition-only stage.
 
 ## Markdown to HTML
 
@@ -26,9 +26,11 @@ skiptodeck templates --export templates
 skiptodeck html summary.md --template templates/reader.html
 ```
 
+For the full illustrated documentation, start at [the user guide](guide/index.md), including [theme creation](guide/themes.md).
+
 Use a title, optional introduction and H2 sections containing a slide image, timestamp and corresponding prose. The converter also supports image-led documents, and timestamped headings at other levels. H3 subsections stay in their parent row unless the heading contains a timestamp. Preserve images, timestamp links and chronological occurrence order when an assistant summarizes. See [the skill's format contract](../skills/video-to-slides/references/workflow.md).
 
-Local raster images embed by default (up to 32 MiB each). Remote HTTP(S) images remain remote; the converter never downloads them. Use `--embed-images=false` to rebase local image links to the output directory. With that option, share the image files too. Raw Markdown HTML is disabled. Templates are trusted Go `html/template` files and receive `.Title`, `.Intro`, `.Sections`, and section `.ID`, `.Title`, `.Time`, `.TimeURL`, `.Images` (`.URL`, `.Alt`), `.HTML`. Start with an exported template. CSS and images are offline in the embedded layouts; print and mobile layouts are included.
+Local raster images embed by default (up to 32 MiB each). Remote HTTP(S) images remain remote; the converter never downloads them. Use `--embed-images=false` to rebase local image links to the output directory. With that option, share the image files too. Raw Markdown HTML is disabled. Templates are trusted Go `html/template` files and receive `.Title`, `.Intro`, `.Layout`, `.Sections`, and section `.ID`, `.Title`, `.Time`, `.TimeURL`, `.Images` (`.URL`, `.Alt`), `.HTML`. Start with an exported template. CSS and images are offline in the embedded layouts; print and mobile layouts are included.
 
 ## Build the two distributions
 

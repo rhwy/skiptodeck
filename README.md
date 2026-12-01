@@ -12,7 +12,7 @@ The application needs no Python, pip, yt-dlp, or Go runtime. Video extraction us
 
 ```sh
 ./scripts/build.sh                         # bin/skiptodeck; bin/sliders compatibility copy
-./bin/skiptodeck html notes.md --template reader
+./bin/skiptodeck html notes.md --theme github --layout slides-right
 ./bin/skiptodeck html summary.md --template studio --output summary.html
 ./bin/skiptodeck templates --export my-templates
 ./bin/skiptodeck html notes.md --template my-templates/reader.html
@@ -23,10 +23,11 @@ The application needs no Python, pip, yt-dlp, or Go runtime. Video extraction us
 ./scripts/preview-site.sh                  # local Pages-style preview; no Python/Node
 ```
 
-Three embedded responsive layouts—**Reader**, **Studio**, **Paper**—show slide images on the left and their corresponding text on the right. Local raster images embed by default for a single-file HTML result. Timestamped Markdown from an assistant or another editor works too. Custom Go HTML templates are supported.
+Eight embedded output themes—Reader, Studio, Paper, Solarized Light/Dark, Monokai, Ubuntu and GitHub—support both slide-left and slide-right layouts independently. Local raster images embed by default for a single-file HTML result. Timestamped Markdown from an assistant or another editor works too. Custom Go HTML templates are supported.
 
 The CLI and bundled skill distributions target macOS, Linux and Windows, each on amd64 and arm64. Build outputs, media and model weights stay out of Git. [Distribution and installation](docs/distribution.md) covers user-bin/PATH installation, Windows, checksums, skill packaging, custom templates and GitHub Pages setup.
 
+- [Full user documentation](docs/guide/index.md) and [theme customization](docs/guide/themes.md)
 - [Run and test the extraction CLI](docs/testing.md)
 - [Bundled assistant skill](skills/video-to-slides/SKILL.md)
 - [Initial requirements](docs/requirements.md) and [reference analysis](docs/reference-analysis.md)
@@ -34,4 +35,4 @@ The CLI and bundled skill distributions target macOS, Linux and Windows, each on
 - [Native feasibility analysis](docs/sdlc/06-system-analysis.md)
 - [Supplied reference sample](samples/build-the-workshop-before-the-software-factory-armin-ronacher-earendil/build-the-workshop-before-the-software-factory-armin-ronacher-earendil.md)
 
-Version 0.2.0. Local execution and cross-compilation evidence are recorded separately from hosted CI execution and public deployment. The repository origin is `https://github.com/rhwy/skiptodeck.git`.
+Version 0.3.0. Local execution and cross-compilation evidence are recorded separately from hosted CI execution and public deployment. The repository origin is `https://github.com/rhwy/skiptodeck.git`.

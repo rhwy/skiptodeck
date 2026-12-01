@@ -25,3 +25,7 @@ Implement NEED01–NEED04 and document exact commands and limitations. Tests and
 ## U07 — presentation and distribution, 1 December 2026
 
 The user reports focused comparison reduced their test from 60+ selections to about 50 and calls that good enough. This is acceptance of the observed focused behavior for their test, not a measured general precision/recall result. They authorize the eight-part presentation/distribution implementation in [CHG-004](changes/CHG-004.md): readable timed source Markdown, three HTML layouts/custom conversion, native application distributions, user installation, bundled `video-to-slides` skill, static distribution site, Actions and the specified origin. Pushing and actual hosted publication were not requested. Source and AI summary Markdown must always remain available independently of HTML.
+
+## U08 — sprint closeout refinement
+
+The user requests complete colorful CLI help/display, full Markdown documentation with a nicely formatted site version, and reframing output as themable/extensible rather than presenting three layouts as an application feature. They request at least five familiar named palettes and swapped slide/text sides. They authorize finishing this scope and pushing the sprint to the configured remote. See [CHG-005](changes/CHG-005.md). This is sprint-scope acceptance conditional on the requested refinements, not an unmeasured recognition-quality claim or a blanket signature on prior formal gates.

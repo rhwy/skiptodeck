@@ -52,6 +52,9 @@ func TestAssociationAndOfflineTemplates(t *testing.T) {
 			}
 			b, _ := os.ReadFile(path)
 			html := string(b)
+			if strings.Count(html, ">00:12<") != 1 {
+				t.Fatal("standalone timestamp duplicated in prose")
+			}
 			for _, want := range []string{"data:image/png;base64,", "First <strong>claim</strong>", "Second claim", "<h3>Detail</h3>", "grid-template-columns"} {
 				if !strings.Contains(html, want) {
 					t.Fatalf("missing %s", want)
@@ -107,5 +110,63 @@ func TestMissingAndUnsafeImages(t *testing.T) {
 		if err := Convert(input, filepath.Join(dir, "out.html"), Options{EmbedImages: true}); err == nil {
 			t.Fatalf("accepted %s", image)
 		}
+	}
+}
+
+func TestAllThemeLayoutsAndExportedStarters(t *testing.T) {
+	dir, input := fixture(t)
+	if len(Names) < 8 {
+		t.Fatal("missing named themes")
+	}
+	seen := map[string]bool{}
+	for _, theme := range Themes {
+		if seen[theme.Name] || theme.Label == "" || theme.Description == "" {
+			t.Fatal("invalid theme catalog")
+		}
+		seen[theme.Name] = true
+		for _, layout := range []string{"slides-left", "slides-right"} {
+			t.Run(theme.Name+"/"+layout, func(t *testing.T) {
+				out := filepath.Join(dir, theme.Name+"-"+layout+".html")
+				if err := Convert(input, out, Options{Template: theme.Name, Layout: layout, EmbedImages: true}); err != nil {
+					t.Fatal(err)
+				}
+				b, _ := os.ReadFile(out)
+				s := string(b)
+				start := strings.Index(s, `id="section-1"`)
+				if start < 0 {
+					t.Fatal("missing occurrence")
+				}
+				s = s[start:]
+				visual, copy := strings.Index(s, `class="visual"`), strings.Index(s, `class="copy"`)
+				if visual < 0 || copy < 0 || (layout == "slides-right" && copy > visual) || (layout == "slides-left" && visual > copy) {
+					t.Fatal("wrong DOM order")
+				}
+				for _, want := range []string{"First <strong>claim</strong>", "Second claim", "data:image/png;base64,", `href="https://www.youtube.com/watch?v=test&amp;t=12"`} {
+					if !strings.Contains(s, want) {
+						t.Fatalf("missing %s", want)
+					}
+				}
+				if strings.Contains(s, "ZgotmplZ") {
+					t.Fatal("broken safe image URL")
+				}
+			})
+		}
+	}
+	export := filepath.Join(dir, "themes")
+	if err := Export(export); err != nil {
+		t.Fatal(err)
+	}
+	// A user edits the starter palette and keeps layout support, without recompilation.
+	custom := filepath.Join(export, "github.html")
+	b, _ := os.ReadFile(custom)
+	b = []byte(strings.ReplaceAll(string(b), "#0969da", "#006d77"))
+	os.WriteFile(custom, b, 0644)
+	out := filepath.Join(dir, "custom.html")
+	if err := Convert(input, out, Options{Template: custom, Layout: "slides-right", EmbedImages: true}); err != nil {
+		t.Fatal(err)
+	}
+	b, _ = os.ReadFile(out)
+	if !strings.Contains(string(b), "#006d77") || !strings.Contains(string(b), `data-layout="slides-right"`) {
+		t.Fatal("custom theme failed")
 	}
 }

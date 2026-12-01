@@ -2,20 +2,20 @@ package main
 
 import (
 	"context"
-	"encoding/json"
 	"errors"
 	"flag"
 	"fmt"
+	"io"
 	"os"
 	"os/exec"
 	"os/signal"
 	"path/filepath"
-	"sliders.local/sliders/internal/presentation"
 	"strings"
 	"syscall"
 	"time"
 
 	p "sliders.local/sliders/internal/pipeline"
+	"sliders.local/sliders/internal/presentation"
 )
 
 type list []string
@@ -35,69 +35,78 @@ func main() {
 	os.Exit(code)
 }
 func run(ctx context.Context, args []string) int {
-	if len(args) == 0 || args[0] == "--help" || args[0] == "help" {
-		fmt.Println("SkipToDeck " + p.Version + "\nCommands: run/extract SOURCE [options], prepare BUNDLE, rewrite BUNDLE, validate BUNDLE, render BUNDLE, doctor, clean-cache BUNDLE, html FILE.md, templates, install, install-skill\nOptions may precede or follow SOURCE/BUNDLE. Use COMMAND --help for details.")
+	var errColor error
+	var mode string
+	args, mode, errColor = parseColor(args)
+	if errColor != nil {
+		fmt.Fprintln(os.Stderr, errColor)
+		return 2
+	}
+	if colorMode(ctx) == "auto" || mode != "auto" {
+		ctx = context.WithValue(ctx, colorKey{}, mode)
+	}
+	if len(args) == 0 || args[0] == "--help" || args[0] == "-h" {
+		rootHelp(ctx, os.Stdout, false)
 		return 0
 	}
+	if args[0] == "help" {
+		return helpCommand(ctx, args[1:])
+	}
+
 	if args[0] == "--version" {
 		fmt.Println(p.Version)
 		return 0
 	}
 	cmd := args[0]
-	if cmd == "html" || cmd == "templates" || cmd == "install" || cmd == "install-skill" {
-		return presentationCommand(cmd, args[1:])
+	if cmd == "html" || cmd == "templates" || cmd == "themes" || cmd == "install" || cmd == "install-skill" {
+		return presentationCommand(ctx, cmd, args[1:])
 	}
 	switch cmd {
 	case "run", "extract", "prepare", "rewrite", "validate", "render", "doctor", "clean-cache":
 	default:
-		fmt.Fprintln(os.Stderr, "unknown command:", cmd)
+		fmt.Fprintln(os.Stderr, "Unknown command:", cmd, "\nRun skiptodeck help to see available commands.")
 		return 2
 	}
 	args = args[1:]
 	fs := flag.NewFlagSet(cmd, flag.ContinueOnError)
-	fs.SetOutput(os.Stderr)
-	// Go flags ordinarily stop at the first positional argument. Accept the documented SOURCE-first form.
-	pos := ""
-	if len(args) > 0 && !strings.HasPrefix(args[0], "-") {
-		pos = args[0]
-		args = args[1:]
-	}
+	fs.SetOutput(io.Discard)
+	fs.Usage = func() { commandHelp(ctx, fs) }
 	var cfg p.Config
 	var inc, exc list
 	var rewrite, input, output, endpoint, model, keyEnv string
 	var images, jsonMode, makeHTML bool
-	var layout string
+	var layout, sides string
 	var contextSeconds float64
 	var words int
 	fs.BoolVar(&jsonMode, "json", false, "print one machine-readable result to stdout")
 	if cmd == "run" || cmd == "render" || cmd == "rewrite" {
 		fs.BoolVar(&makeHTML, "html", true, "also produce HTML alongside the Markdown")
-		fs.StringVar(&layout, "template", "reader", "reader, studio, paper, or custom HTML template file")
+		htmlFlags(fs, &layout, &sides)
 	}
 	if cmd == "run" || cmd == "extract" {
 
-		fs.StringVar(&cfg.Out, "out", "output", "base output directory")
-		fs.StringVar(&cfg.Only, "only", "all", "all, slides, transcript")
+		fs.StringVar(&cfg.Out, "out", "output", "base output directory; each source gets its own bundle folder")
+		fs.StringVar(&cfg.Only, "only", "all", "all, slides or transcript; run produces notes when all material is requested")
 		fs.BoolVar(&cfg.Force, "refresh", false, "refresh slides/transcript while retaining verified cached media")
 		fs.StringVar(&cfg.Language, "language", "en", "caption / ASR language")
-		fs.StringVar(&cfg.CaptionKind, "caption-kind", "auto", "auto (manual first), manual or automatic")
-		fs.StringVar(&cfg.TranscriptSource, "transcript-source", "auto", "auto, captions, asr, file")
+		fs.StringVar(&cfg.CaptionKind, "caption-kind", "auto", "auto prefers manual tracks in the requested language; or require manual / automatic")
+		fs.StringVar(&cfg.TranscriptSource, "transcript-source", "auto", "auto prefers captions then configured local ASR when absent; or require captions, asr or file")
 		fs.StringVar(&cfg.TranscriptFile, "transcript-file", "", "SRT or VTT file (implies file mode)")
 		fs.Int64Var(&cfg.OffsetMS, "offset-ms", 0, "offset for imported caption timestamps")
 		fs.StringVar(&cfg.PlayerParams, "player-params", "2AMB", "YouTube player parameter (discovery-tested default)")
-		fs.Float64Var(&cfg.Sample, "sample-interval", 1, "frame sample interval seconds")
-		fs.Float64Var(&cfg.Cooldown, "cooldown", 10, "minimum seconds between accepted frames; 0 disables")
-		fs.Float64Var(&cfg.Similarity, "similarity", 0.85, "local grayscale SSIM acceptance threshold")
+		fs.Float64Var(&cfg.Sample, "sample-interval", 1, "sample one frame every N seconds; smaller values catch faster transitions")
+		fs.Float64Var(&cfg.Cooldown, "cooldown", 10, "minimum seconds between accepted frames; 0 allows rapid successive changes")
+		fs.Float64Var(&cfg.Similarity, "similarity", 0.85, "accept below this SSIM similarity (0..1); lower requires a bigger change")
 		fs.StringVar(&cfg.Focus, "focus", "", "compare one quarter: top-left, top-right, bottom-left, bottom-right; saves full frames; cannot combine with include/exclude")
-		fs.Var(&inc, "include", "comparison rectangle x1,y1-x2,y2, pixels or percentages; repeatable")
-		fs.Var(&exc, "exclude", "ignore rectangle; repeatable")
+		fs.Var(&inc, "include", "compare rectangle x1,y1-x2,y2 in pixels or percentages; repeat to include several regions")
+		fs.Var(&exc, "exclude", "ignore rectangle x1,y1-x2,y2 in pixels or percentages; repeatable")
 		fs.StringVar(&cfg.SlidesFrom, "slides-from", "", "legacy directory containing slides.tsv and numbered JPEGs")
-		fs.StringVar(&cfg.Model, "model", os.Getenv("SLIDERS_MODEL"), "local whisper model file")
-		fs.StringVar(&cfg.Whisper, "whisper", env("SLIDERS_WHISPER", "whisper-cli"), "native whisper executable")
+		fs.StringVar(&cfg.Model, "model", os.Getenv("SLIDERS_MODEL"), "compatible local whisper.cpp GGML model file, required for ASR")
+		fs.StringVar(&cfg.Whisper, "whisper", env("SLIDERS_WHISPER", "whisper-cli"), "native whisper.cpp executable name or full path")
 		fs.StringVar(&cfg.FFmpeg, "ffmpeg", env("SLIDERS_FFMPEG", "ffmpeg"), "FFmpeg executable")
 		fs.StringVar(&cfg.FFprobe, "ffprobe", env("SLIDERS_FFPROBE", "ffprobe"), "ffprobe executable")
 		fs.BoolVar(&cfg.ASROnError, "asr-on-caption-error", false, "allow ASR after caption transport/access errors")
-		fs.DurationVar(&cfg.Timeout, "timeout", 2*time.Minute, "timeout per network stage")
+		fs.DurationVar(&cfg.Timeout, "timeout", 2*time.Minute, "timeout per network stage, e.g. 30s or 2m")
 		if cmd == "run" {
 			fs.StringVar(&endpoint, "rewrite-endpoint", os.Getenv("SLIDERS_MODEL_ENDPOINT"), "optional exact model endpoint; sends prepared transcript and images when configured")
 			fs.StringVar(&model, "rewrite-model", os.Getenv("SLIDERS_REWRITE_MODEL"), "model identifier for optional rewriting")
@@ -106,8 +115,8 @@ func run(ctx context.Context, args []string) int {
 		}
 	}
 	if cmd == "prepare" {
-		fs.Float64Var(&contextSeconds, "context-seconds", 15, "neighbor context seconds")
-		fs.IntVar(&words, "max-words", 700, "primary words per unit; long cues remain intact")
+		fs.Float64Var(&contextSeconds, "context-seconds", 15, "neighbor context seconds for understanding only; never duplicated primary coverage")
+		fs.IntVar(&words, "max-words", 700, "maximum primary words per assistant unit; complete long cues can exceed the limit")
 	}
 	if cmd == "rewrite" {
 		fs.StringVar(&input, "input", "", "assistant-authored rewrite JSON to validate/import")
@@ -122,17 +131,12 @@ func run(ctx context.Context, args []string) int {
 	if cmd == "render" {
 		fs.StringVar(&output, "output", "", "Markdown output path")
 	}
-	if e := fs.Parse(args); e != nil {
+	pos, e := parseCommandArgs(fs, args)
+	if e != nil {
 		if e == flag.ErrHelp {
 			return 0
 		}
-		return 2
-	}
-	if pos == "" && fs.NArg() > 0 {
-		pos = fs.Arg(0)
-	}
-	if fs.NArg() > 1 || (pos != "" && fs.NArg() > 0 && fs.Arg(0) != pos) {
-		fmt.Fprintln(os.Stderr, "unexpected positional arguments")
+		fmt.Fprintf(os.Stderr, "%v\nUse skiptodeck %s --help for options and examples.\n", e, cmd)
 		return 2
 	}
 	result := map[string]any{"command": cmd, "status": "complete"}
@@ -239,9 +243,11 @@ func run(ctx context.Context, args []string) int {
 		}
 		html := strings.TrimSuffix(md, filepath.Ext(md)) + ".html"
 		phase = "render"
-		err = presentation.Convert(md, html, presentation.Options{Template: layout, EmbedImages: true})
+		err = presentation.Convert(md, html, presentation.Options{Template: layout, Layout: sides, EmbedImages: true})
 		result["markdown"] = md
 		result["html"] = html
+		result["theme"] = layout
+		result["layout"] = sides
 	}
 	code := 0
 
@@ -272,13 +278,10 @@ func run(ctx context.Context, args []string) int {
 		if ctx.Err() != nil {
 			code = 130
 		}
-		fmt.Fprintln(os.Stderr, p.SafeError(err))
+		if jsonMode {
+			fmt.Fprintln(os.Stderr, p.SafeError(err))
+		}
 	}
-	if jsonMode {
-		json.NewEncoder(os.Stdout).Encode(result)
-	} else {
-		b, _ := json.MarshalIndent(result, "", "  ")
-		fmt.Println(string(b))
-	}
+	printResult(ctx, result, jsonMode)
 	return code
 }

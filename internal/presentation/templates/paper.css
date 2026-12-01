@@ -1,0 +1,35 @@
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --ink: #111111;
+  --muted: #555555;
+  --accent: #333333;
+  --line: #bbbbbb;
+  --code: #f1f1f1;
+  --sans: Georgia, serif;
+  --serif: Georgia, serif;
+}
+@media screen {
+  body {
+    font-size: 16px;
+  }
+  body header,
+  body .intro,
+  body main,
+  body footer {
+    max-width: 1160px;
+  }
+  body h1 {
+    font-size: clamp(34px, 4vw, 48px);
+  }
+  body .section {
+    gap: 36px;
+    padding: 28px 0;
+  }
+  .visual {
+    position: static;
+  }
+  .visual img {
+    box-shadow: none;
+  }
+}

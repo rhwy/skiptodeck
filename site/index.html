@@ -26,8 +26,10 @@
         >SkipToDeck<span class="release">native CLI + AI skill</span></a
       >
       <nav aria-label="Main">
-        <a href="#how">How it works</a><a href="#layouts">Layouts</a
-        ><a href="https://github.com/rhwy/skiptodeck">Source</a
+        <a href="#how">How it works</a><a href="#layouts">Themes</a
+        ><a href="docs/" aria-label="Documentation">Docs</a
+        ><a class="source-link" href="https://github.com/rhwy/skiptodeck"
+          >Source</a
         ><a class="nav-install" href="#download">Get the tool</a>
       </nav>
     </header>
@@ -153,7 +155,7 @@
               <p>
                 The optional skill guides your assistant through a
                 source-grounded summary. Keep its Markdown and render it with
-                any of the built-in layouts—or your own.
+                any of the built-in themes—or your own.
               </p>
               <pre><code>skiptodeck html summary.md --template reader</code></pre>
             </div>
@@ -163,63 +165,71 @@
       <section id="layouts" class="layouts section-pad">
         <div class="layouts-title">
           <div>
-            <p class="eyebrow">02 / A FORMAT THAT FITS</p>
-            <h2>Same talk.<br />Three ways to read it.</h2>
+            <p class="eyebrow">MAKE THE OUTPUT YOURS</p>
+            <h2>Your notes.<br />Your visual language.</h2>
           </div>
           <p>
-            Slides on the left. Their words on the right.<br />Responsive on
-            mobile. Local images embedded.<br />Export a template and make it
-            your own.
+            Choose a familiar palette. Put slides on either side.<br />Or create
+            a theme that feels like you.<br /><a href="docs/themes.html"
+              >Learn to create your own theme</a
+            >
           </p>
         </div>
-        <div class="preview-toolbar">
-          <div class="tabs" role="tablist" aria-label="Example layout">
-            <button
-              id="tab-reader"
-              class="active"
-              role="tab"
-              aria-selected="true"
-              aria-controls="layout-preview"
-              data-template="reader"
-            >
-              Reader <span>Editorial</span></button
-            ><button
-              id="tab-studio"
-              role="tab"
-              aria-selected="false"
-              aria-controls="layout-preview"
-              data-template="studio"
-            >
-              Studio <span>After dark</span></button
-            ><button
-              id="tab-paper"
-              role="tab"
-              aria-selected="false"
-              aria-controls="layout-preview"
-              data-template="paper"
-            >
-              Paper <span>Print friendly</span>
-            </button>
+        <div class="preview-toolbar theme-toolbar">
+          <div class="theme-picker">
+            <label for="theme">Output theme</label
+            ><select id="theme">
+              <option value="reader">Reader</option>
+              <option value="studio">Studio</option>
+              <option value="paper">Paper</option>
+              <option value="solarized-light">Solarized Light</option>
+              <option value="solarized-dark">Solarized Dark</option>
+              <option value="monokai">Monokai</option>
+              <option value="ubuntu">Ubuntu</option>
+              <option value="github" selected>GitHub</option>
+            </select>
           </div>
+          <fieldset class="layout-picker">
+            <legend>Column order</legend>
+            <label
+              ><input
+                type="radio"
+                name="layout"
+                value="slides-left"
+                checked
+              /><span>Slides left</span></label
+            >
+            <label
+              ><input type="radio" name="layout" value="slides-right" /><span
+                >Slides right</span
+              ></label
+            >
+          </fieldset>
           <a
             id="open-example"
-            href="examples/reader.html"
+            href="examples/github.html"
             target="_blank"
             rel="noopener"
             >Open full example</a
           >
         </div>
-        <div id="layout-preview" role="tabpanel" aria-labelledby="tab-reader">
+        <div id="layout-preview" aria-label="Themed output preview">
           <iframe
             id="preview"
-            src="examples/reader.html"
-            title="Reader layout example"
+            src="examples/github.html"
+            title="GitHub theme, slides left"
             loading="lazy"
           ></iframe>
         </div>
+        <div class="theme-caption">
+          <code id="theme-command"
+            >skiptodeck html notes.md --theme github --layout slides-left</code
+          ><span id="theme-status" role="status">GitHub · Slides left</span>
+        </div>
         <p class="layout-foot">
-          Works with timestamped Markdown from the CLI, an assistant, or your
-          own editor. No CDN. No required hosting.
+          Eight defaults. Sixteen theme/layout combinations. Export an editable
+          starter and customize its CSS or structure. Your timestamped Markdown
+          stays the source.
         </p>
       </section>
       <section id="download" class="download section-pad">
@@ -236,12 +246,9 @@
             <option value="windows/arm64">Windows · ARM64</option>
           </select>
           <p class="small-note">
-            Version <span id="version">0.2.0</span> · SHA-256 verified
+            Version <span id="version">0.3.0</span> · SHA-256 verified
             installers<br /><a href="downloads/SHA256SUMS">Checksums</a> ·
-            <a
-              href="https://github.com/rhwy/skiptodeck/blob/main/docs/distribution.md"
-              >Installation guide</a
-            >
+            <a href="docs/installation.html">Installation guide</a>
           </p>
         </div>
         <div class="install-options">
@@ -307,10 +314,7 @@
           ><p>
             JavaScript is disabled. Choose a platform archive from the
             <a href="downloads/manifest.json">download manifest</a>; use the
-            <a
-              href="https://github.com/rhwy/skiptodeck/blob/main/docs/distribution.md"
-              >installation guide</a
-            >.
+            <a href="docs/installation.html">installation guide</a>.
           </p></noscript
         >
       </section>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content="SkipToDeck" />
+    <title>{{.Title}}</title>
+    <style>
+      /* THEME */
+      /* COMMON */
+    </style>
+  </head>
+  <body data-theme="THEME_ID" data-layout="{{.Layout}}">
+    <header>
+      <div class="brand">SkipToDeck · THEME_LABEL</div>
+      <h1>{{.Title}}</h1>
+      <p class="eyebrow">A talk, at your own pace.</p>
+    </header>
+    <div class="intro">{{.Intro}}</div>
+    {{define "visual"}}
+    <div class="visual">
+      {{range .Images}}<img src="{{.URL}}" alt="{{.Alt}}" />{{else}}
+      <div class="empty">Speech without an accompanying slide</div>
+      {{end}}
+    </div>
+    {{end}} {{define "copy"}}
+    <article class="copy">
+      {{if .Time}}<time
+        >{{if .TimeURL}}<a href="{{.TimeURL}}">{{.Time}}</a
+        >{{else}}{{.Time}}{{end}}</time
+      >{{end}}
+      <h2>{{.Title}}</h2>
+      {{.HTML}}
+    </article>
+    {{end}}
+    <main>
+      {{range .Sections}}
+      <section class="section" id="{{.ID}}">
+        {{if eq $.Layout "slides-right"}}{{template "copy" .}}{{template
+        "visual" .}}{{else}}{{template "visual" .}}{{template "copy" .}}{{end}}
+      </section>
+      {{end}}
+    </main>
+    <footer>
+      Made with SkipToDeck. Images and speech remain the work of their original
+      authors.
+    </footer>
+  </body>
+</html>

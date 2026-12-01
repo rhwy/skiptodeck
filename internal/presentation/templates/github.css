@@ -1,0 +1,17 @@
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --ink: #1f2328;
+  --muted: #59636e;
+  --accent: #0969da;
+  --line: #d1d9e0;
+  --code: #f6f8fa;
+  --sans: "Trebuchet MS", sans-serif;
+  --serif: "Trebuchet MS", sans-serif;
+}
+@media screen {
+  body h1 {
+    font-weight: 700;
+    letter-spacing: -0.04em;
+  }
+}

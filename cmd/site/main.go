@@ -15,6 +15,7 @@ import (
 	"path/filepath"
 	"strings"
 
+	documentation "sliders.local/sliders/internal/docsite"
 	"sliders.local/sliders/internal/presentation"
 )
 
@@ -75,7 +76,7 @@ func build() error {
 	prose := []string{
 		"A presentation often puts a speaker beside a deck. Comparing the slide corner helps the extractor concentrate on the material that changes. The saved images still contain the full frame.\n\nThe original transcript remains available with timestamps. Native caption acquisition is the first option; configured local speech recognition provides an alternative when captions are unavailable.",
 		"Each transcript cue is assigned to its primary slide interval. This keeps speech in chronological order without duplicating a sentence that crosses a slide transition.\n\nThe basic Markdown needs no assistant. A separate AI summary can explain the same material more clearly while preserving the original images, timestamp links and source transcript for checking.",
-		"Markdown is the editable source document. The HTML converter turns it into a two-column reading view with slides on the left and their corresponding notes on the right.\n\nChoose **Reader** for editorial reading, **Studio** for a dark layout, or **Paper** for a compact print-friendly version. Export any template to make your own. Local slide images are embedded, so the finished HTML can travel as one file.",
+		"Markdown is the editable source document. The HTML converter turns it into a two-column reading view with slides on the left and their corresponding notes on the right.\n\nChoose an included palette such as **Solarized**, **Monokai**, **Ubuntu** or **GitHub**. Place slides on either side independently of the theme. Export a starter to customize its colors, typography or layout. Local slide images are embedded, so the finished HTML can travel as one file.",
 	}
 	times := []string{"00:00", "00:25", "01:10"}
 	for i := range titles {
@@ -90,10 +91,20 @@ func build() error {
 		return err
 	}
 	for _, name := range presentation.Names {
-		if err = presentation.Convert(input, filepath.Join(examples, name+".html"), presentation.Options{Template: name, EmbedImages: true}); err != nil {
-			return err
+		for _, layout := range []string{"slides-left", "slides-right"} {
+			suffix := ""
+			if layout == "slides-right" {
+				suffix = "-slides-right"
+			}
+			if err = presentation.Convert(input, filepath.Join(examples, name+suffix+".html"), presentation.Options{Template: name, Layout: layout, EmbedImages: true}); err != nil {
+				return err
+			}
 		}
 	}
+	if err = documentation.Build("docs/guide", filepath.Join(*out, "docs")); err != nil {
+		return err
+	}
+
 	if *serve != "" {
 		mux := http.NewServeMux()
 		mux.Handle("/skiptodeck/", http.StripPrefix("/skiptodeck/", http.FileServer(http.Dir(*out))))

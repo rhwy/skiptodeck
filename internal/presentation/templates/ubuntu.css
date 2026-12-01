@@ -1,0 +1,17 @@
+:root {
+  color-scheme: light;
+  --bg: #faf8fb;
+  --ink: #2c001e;
+  --muted: #66515f;
+  --accent: #b9380f;
+  --line: #ded1dc;
+  --code: #f0e8ee;
+  --sans: Ubuntu, "Trebuchet MS", sans-serif;
+  --serif: Ubuntu, "Trebuchet MS", sans-serif;
+}
+@media screen {
+  body h1 {
+    font-weight: 700;
+    letter-spacing: -0.04em;
+  }
+}

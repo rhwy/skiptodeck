@@ -1,0 +1,11 @@
+:root {
+  color-scheme: light;
+  --bg: #faf9f5;
+  --ink: #252722;
+  --muted: #62665d;
+  --accent: #b63824;
+  --line: #deded3;
+  --code: #eeeee7;
+  --sans: "Trebuchet MS", sans-serif;
+  --serif: Georgia, serif;
+}

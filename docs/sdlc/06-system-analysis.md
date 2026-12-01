@@ -109,3 +109,13 @@ Discovery was authorized by U04. The analysis recommends a native path with expl
 **C10 (R18/R19):** static Pages-compatible distribution works locally with project-relative URLs and real downloadable artifacts; the specified origin is configured. Browser checks assess local responsiveness/download mapping, not availability of a public website. GitHub Actions files specify build/test/deploy/release behavior. A hosted run, repository Pages source setting and subsequent public deployment remain unobserved until a push. No automatic broad acquisition reliability, semantic quality or public release qualification is inferred.
 
 See [DIST-001](08-distribution.md) for executable checks, observed outcomes and outstanding evidence. U07 propagates through REQ-001, ARCH-001, DESIGN-001, implementation, verification, transition docs, the bundled skill and distribution site.
+
+## U08 analysis — help, documentation, theme extension and transition
+
+**C11 / R20:** complete inline help can be generated from actual flags without a new CLI runtime dependency. Evidence requires every command help to include options/defaults/examples, explicit color/NO_COLOR/redirection checks and clean JSON stdout. Human display and argument parsing must retain automation compatibility.
+
+**C12 / R21:** full documentation can be maintained as Markdown and compiled to static HTML using the existing native Go/Goldmark toolchain. Evidence includes a sanitized CLI-generated reference and drift check, guide page/source pairs, internal links/heading anchors, mobile layout and actual browser checks. A successful local site build is separate from public Pages availability.
+
+**C13 / R22:** output theming and side selection can remain orthogonal while preserving content. Evidence covers all sixteen built-in combinations, exported/custom palette reuse, DOM/visual order, local-image embedding, source timestamps and Markdown immutability. Palette labels describe SkipToDeck adaptations rather than official endorsements. Familiar palette references are cited in the user guide. No claim is made that theming improves acquisition or transcript accuracy.
+
+The user authorizes the sprint refinement and push. Hosted integration and authentication results must be recorded literally in [SPRINT-001](09-sprint-closeout.md); existing broad quality gates remain distinct from that authorization.

@@ -1,0 +1,140 @@
+{
+  "artifact_id": "EV-SPRINT-001",
+  "date": "2026-12-01",
+  "version": "0.3.0",
+  "build_host": "darwin/arm64",
+  "go": "go1.26.1",
+  "themes": [
+    "reader",
+    "studio",
+    "paper",
+    "solarized-light",
+    "solarized-dark",
+    "monokai",
+    "ubuntu",
+    "github"
+  ],
+  "layouts": [
+    "slides-left",
+    "slides-right"
+  ],
+  "checks": {
+    "tests_vet_shell": "pass",
+    "command_reference_drift": "pass",
+    "all_help_commands": "pass; descriptions/options/defaults/examples",
+    "color": "explicit ANSI, NO_COLOR/redirection plain, JSON ANSI-free",
+    "theme_layout_combinations": "16/16 pass; DOM order and association",
+    "custom_template": "export/edit/reuse pass",
+    "guide": "8 Markdown + HTML pairs; local links/anchors validated",
+    "browser": "1440x1000 and 390x844; theme/layout controls, docs navigation, zero horizontal overflow",
+    "examples_http": "16/16 HTTP 200",
+    "distribution_archives": "12/12 checksum/size verified",
+    "isolated_install": "CLI + skill installation/upgrades/PATH/checksum rejection pass",
+    "workflow_lint": "actionlint v1.7.7 pass"
+  },
+  "assets": [
+    {
+      "name": "skiptodeck_darwin_amd64.tar.gz",
+      "kind": "cli",
+      "os": "darwin",
+      "arch": "amd64",
+      "sha256": "3d803468622e93cc5e148dba5d832600307003a5e258cb44ce6083f981009e85",
+      "bytes": 6717728
+    },
+    {
+      "name": "skiptodeck_darwin_arm64.tar.gz",
+      "kind": "cli",
+      "os": "darwin",
+      "arch": "arm64",
+      "sha256": "50fd02167a6720a0f46097651e5b1dbbc8d9d02c0f7703d07b4d4246a24f6c79",
+      "bytes": 6259092
+    },
+    {
+      "name": "skiptodeck_linux_amd64.tar.gz",
+      "kind": "cli",
+      "os": "linux",
+      "arch": "amd64",
+      "sha256": "34648daf8c9ec1a7b208702d43a293294c641c0c2623454e23923dad3daeeddb",
+      "bytes": 6619998
+    },
+    {
+      "name": "skiptodeck_linux_arm64.tar.gz",
+      "kind": "cli",
+      "os": "linux",
+      "arch": "arm64",
+      "sha256": "692a2ad627de5ae1792d589a8c750a3d50af451280c62bff31e71698487a9e9c",
+      "bytes": 6040069
+    },
+    {
+      "name": "skiptodeck_windows_amd64.zip",
+      "kind": "cli",
+      "os": "windows",
+      "arch": "amd64",
+      "sha256": "0996147dc28d4b421f9d58af736a55a2bbd29bcdacfafd38229420d3a0e0ec1f",
+      "bytes": 6810816
+    },
+    {
+      "name": "skiptodeck_windows_arm64.zip",
+      "kind": "cli",
+      "os": "windows",
+      "arch": "arm64",
+      "sha256": "222af8b1fb4926da32ed33d8d2dcfed7ca1d3ded20ac829004ca4c1c16ffbcfe",
+      "bytes": 6123121
+    },
+    {
+      "name": "video-to-slides_darwin_amd64.zip",
+      "kind": "skill",
+      "os": "darwin",
+      "arch": "amd64",
+      "sha256": "4f3f3790b8000a791f059aadb4c931d1282d38c423100d18992ea87b7f684615",
+      "bytes": 6770025
+    },
+    {
+      "name": "video-to-slides_darwin_arm64.zip",
+      "kind": "skill",
+      "os": "darwin",
+      "arch": "arm64",
+      "sha256": "f6f58aed27a7255e3f2cf883275a8ed61a91ac49abe71b12abfd7ed1f85b011f",
+      "bytes": 6305860
+    },
+    {
+      "name": "video-to-slides_linux_amd64.zip",
+      "kind": "skill",
+      "os": "linux",
+      "arch": "amd64",
+      "sha256": "37bd3c38e1176a271fe4102e3d2b8e42dc484d8c0165989571e58fdd5647b72f",
+      "bytes": 6674614
+    },
+    {
+      "name": "video-to-slides_linux_arm64.zip",
+      "kind": "skill",
+      "os": "linux",
+      "arch": "arm64",
+      "sha256": "41ca5c69a06cbad8e1c6bdfeb79911254af24f4ca4cb5fe617a8d283a6f3c47e",
+      "bytes": 6084143
+    },
+    {
+      "name": "video-to-slides_windows_amd64.zip",
+      "kind": "skill",
+      "os": "windows",
+      "arch": "amd64",
+      "sha256": "d9c11ceef5c93f15b2bcf7a77416710d4223aa0a60064e7264e5b8049c54c41b",
+      "bytes": 6831188
+    },
+    {
+      "name": "video-to-slides_windows_arm64.zip",
+      "kind": "skill",
+      "os": "windows",
+      "arch": "arm64",
+      "sha256": "3c6a8639cbd626a29bc9e341d421469a64081b7a266b1f790d4a551fa6b574c1",
+      "bytes": 6143493
+    }
+  ],
+  "remote": "https://github.com/rhwy/skiptodeck.git",
+  "remote_transition": "pending push",
+  "not_inferred": [
+    "General recognition-quality acceptance",
+    "Native foreign OS execution from cross-compilation",
+    "Hosted success from workflow lint"
+  ]
+}
