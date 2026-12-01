@@ -30,7 +30,7 @@ func DefaultSkill() string {
 	if root == "" {
 		root = filepath.Join(home, ".codex")
 	}
-	return filepath.Join(root, "skills", "video-to-slides")
+	return filepath.Join(root, "skills", "skiptodeck")
 }
 func BinaryName() string {
 	if runtime.GOOS == "windows" {
@@ -64,11 +64,11 @@ func CLI(dir string) (string, error) {
 
 // SkillFiles populates an empty directory for packaging or installation.
 func SkillFiles(dir, executable string) error {
-	err := fs.WalkDir(skills.Files, "video-to-slides", func(path string, d fs.DirEntry, err error) error {
+	err := fs.WalkDir(skills.Files, "skiptodeck", func(path string, d fs.DirEntry, err error) error {
 		if err != nil {
 			return err
 		}
-		rel, _ := filepath.Rel("video-to-slides", path)
+		rel, _ := filepath.Rel("skiptodeck", path)
 		target := filepath.Join(dir, rel)
 		if d.IsDir() {
 			return os.MkdirAll(target, 0755)
@@ -114,7 +114,7 @@ func Skill(dir, version string) (string, error) {
 	if err = os.MkdirAll(filepath.Dir(dir), 0755); err != nil {
 		return "", err
 	}
-	tmp, err := os.MkdirTemp(filepath.Dir(dir), ".video-to-slides-")
+	tmp, err := os.MkdirTemp(filepath.Dir(dir), ".skiptodeck-")
 	if err != nil {
 		return "", err
 	}
@@ -141,6 +141,19 @@ func Skill(dir, version string) (string, error) {
 		return "", err
 	}
 	_ = os.RemoveAll(backup)
+	// Retire only a managed legacy default skill, never an unrelated user folder.
+	if filepath.Base(dir) == "skiptodeck" {
+		legacy := filepath.Join(filepath.Dir(dir), "video-to-slides")
+		if b, e := os.ReadFile(filepath.Join(legacy, ".skiptodeck-install.json")); e == nil {
+			var old struct{ Tool string }
+			if json.Unmarshal(b, &old) == nil && old.Tool == "skiptodeck" {
+				if e = os.RemoveAll(legacy); e != nil {
+					fmt.Fprintln(os.Stderr, "Installed skiptodeck; could not remove the managed legacy skill:", e)
+				}
+			}
+		}
+	}
+
 	return dir, nil
 }
 func copyExecutable(source, target string) error {

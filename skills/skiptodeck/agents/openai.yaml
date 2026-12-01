@@ -1,0 +1,9 @@
+interface:
+  display_name: "SkipToDeck"
+  short_description: "Turn videos into illustrated Markdown, HTML and PDF"
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
+  brand_color: "#315e51"
+  default_prompt: "Use $skiptodeck to convert this video into illustrated Markdown and HTML or PDF, then offer presentation adjustments."
+policy:
+  allow_implicit_invocation: true

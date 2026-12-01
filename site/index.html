@@ -15,15 +15,13 @@
   <body>
     <header class="nav">
       <a class="wordmark" href="./" aria-label="SkipToDeck home"
-        ><svg width="23" height="25" viewBox="0 0 23 25" aria-hidden="true">
-          <path
-            d="M1 1h16v16H1zM6 6h16v18H6z"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-          />
-          <path d="m11 10 7 4-7 4z" fill="currentColor" /></svg
-        >SkipToDeck<span class="release">native CLI + AI skill</span></a
+        ><img
+          class="app-icon"
+          src="assets/icon.svg"
+          width="34"
+          height="34"
+          alt=""
+        />SkipToDeck<span class="release">native CLI + AI skill</span></a
       >
       <nav aria-label="Main">
         <a href="#how">How it works</a><a href="#layouts">Themes</a
@@ -36,16 +34,14 @@
     <main>
       <section class="hero">
         <div class="hero-copy">
-          <p class="eyebrow">
-            <span class="dot"></span> FROM WATCHING TO UNDERSTANDING
-          </p>
-          <h1>A talk.<br />At your<br /><em>own pace.</em></h1>
+          <p class="eyebrow">A small tool for curious people</p>
+          <h1>Good talks.<br />Worth a closer look.</h1>
           <p class="lead">
-            Keep the slides. Keep the words.<br />Turn a presentation into
-            something<br />you can read, search, and return to.
+            Turn a presentation into a document you can read.<br />Keep the
+            slides, the words, and the moments that matter.
           </p>
           <div class="hero-actions">
-            <a class="button primary" href="#download">Install SkipToDeck</a
+            <a class="button primary" href="#download">Get SkipToDeck</a
             ><a
               class="text-link"
               href="examples/reader.html"
@@ -55,12 +51,25 @@
             >
           </div>
           <p class="small-note">
-            One native binary. No Python. Your files stay yours.
+            Native CLI and agent skill. Markdown, HTML, and PDF.
           </p>
+          <aside class="founder-note">
+            <p>
+              As a speaker and conference organizer, I value people sharing
+              their knowledge more than anything else in our industry. But like
+              most people, I have more talks to watch than time to watch them. I
+              wanted a quick, useful overview of a presentation to help me
+              decide what to focus on. That’s how SkipToDeck began.
+            </p>
+            <p class="signature">
+              Rui <span>Creator of the Newcrafts Paris conferences</span>
+            </p>
+          </aside>
         </div>
         <div class="hero-demo">
           <div class="demo-cap">
-            <span>THE OUTPUT, NOT ANOTHER PLAYER</span><span>01 / 03</span>
+            <span>A document, at your own pace</span
+            ><span>Markdown → HTML / PDF</span>
           </div>
           <div class="reading-sample">
             <div class="sample-visual">
@@ -77,28 +86,29 @@
                   <i></i><i></i><i></i><i></i>
                 </div>
               </div>
-              <span class="slide-footer">SOURCE → STRUCTURE → READING</span>
+              <span class="slide-footer">SOURCE · CONTEXT · READING</span>
             </div>
             <div class="sample-text">
               <span class="timestamp">00:25</span>
-              <h3>The important parts,<br />in the same place.</h3>
+              <h3>
+                The picture.<br />The explanation.<br />In the same place.
+              </h3>
               <p>
-                Slide images sit beside the speech that belongs to them.
-                Timestamps take you back to the original moment.
+                Slides sit beside the speech that belongs to them. Timestamps
+                take you back to the original moment.
               </p>
               <p>
-                Read the source transcript as it is, or ask your assistant to
-                turn it into a clear, illustrated summary.
+                Read the source as it is, or let your agent turn it into a
+                clear, illustrated summary.
               </p>
               <div class="sample-rule"></div>
               <span class="sample-caption"
-                >MARKDOWN FIRST. HTML WHEN YOU WANT IT.</span
+                >A reusable document, with its source intact.</span
               >
             </div>
           </div>
           <p class="demo-note">
-            <span class="red-line"></span> A document you can keep. A format you
-            can change.
+            An illustrative example. Your Markdown remains editable.
           </p>
         </div>
       </section>
@@ -114,7 +124,7 @@
       </section>
       <section id="how" class="workflow section-pad">
         <div class="section-heading">
-          <p class="eyebrow">01 / THE WORKFLOW</p>
+          <p class="eyebrow">From watching to reading</p>
           <h2>From a URL<br />to your reading list.</h2>
           <p>
             No AI account needed for the basics.<br />Add an assistant when you
@@ -172,6 +182,10 @@
             Choose a familiar palette. Put slides on either side.<br />Or create
             a theme that feels like you.<br /><a href="docs/themes.html"
               >Learn to create your own theme</a
+            ><br /><a
+              class="agent-theme-link"
+              href="docs/themes.html#ask-your-agent"
+              >Or ask your agent to do so</a
             >
           </p>
         </div>
@@ -234,10 +248,14 @@
       </section>
       <section id="download" class="download section-pad">
         <div class="download-heading">
-          <p class="eyebrow">03 / TAKE IT WITH YOU</p>
+          <p class="eyebrow">Choose how you work</p>
           <h2>Your terminal.<br />Or your assistant.</h2>
+          <p id="platform-note" class="platform-note">
+            Select the system and processor you will use.
+          </p>
           <label for="platform">Choose your platform</label
           ><select id="platform">
+            <option value="" disabled selected>Choose your platform</option>
             <option value="darwin/arm64">macOS · Apple Silicon</option>
             <option value="darwin/amd64">macOS · Intel</option>
             <option value="linux/amd64">Linux · x86-64</option>
@@ -246,7 +264,7 @@
             <option value="windows/arm64">Windows · ARM64</option>
           </select>
           <p class="small-note">
-            Version <span id="version">0.3.0</span> · SHA-256 verified
+            Version <span id="version">0.4.0</span> · SHA-256 verified
             installers<br /><a href="downloads/SHA256SUMS">Checksums</a> ·
             <a href="docs/installation.html">Installation guide</a>
           </p>
@@ -256,8 +274,9 @@
             <div class="option-label">THE CLI</div>
             <h3>SkipToDeck</h3>
             <p>
-              A single executable for extraction, timestamped Markdown and HTML.
-              Install it into your user bin directory and run it from anywhere.
+              A single executable for extraction, timestamped Markdown, HTML and
+              PDF. Install it into your user bin directory and run it from
+              anywhere.
             </p>
             <a
               id="cli-download"
@@ -279,10 +298,11 @@
           </article>
           <article>
             <div class="option-label">THE BUNDLED SKILL</div>
-            <h3>video-to-slides</h3>
+            <h3>skiptodeck</h3>
             <p>
               The same native tool, packaged with an assistant workflow for
-              illustrated summaries. Always produces Markdown, followed by HTML.
+              illustrated summaries, PDFs and conference reading sites. Markdown
+              always stays with the result.
             </p>
             <a
               id="skill-download"
@@ -334,7 +354,14 @@
       <p>Built for talks worth keeping.</p>
       <div>
         <a href="https://github.com/rhwy/skiptodeck/issues">Feedback</a
-        ><a href="https://github.com/rhwy/skiptodeck">GitHub</a>
+        ><a href="https://github.com/rhwy/skiptodeck">GitHub sources</a
+        ><span class="inspiration-credit"
+          >With thanks to
+          <a href="https://github.com/exopoiesis/yt-slide-mark"
+            >yt-slide-mark</a
+          >
+          for the inspiration.</span
+        >
       </div>
     </footer>
   </body>

@@ -1,0 +1,9 @@
+# Folders, playlists and conference reading sites
+
+Use `sources SOURCE --json` to enumerate a recursive local video folder or a public YouTube playlist. The response includes ordered `sources` entries (`source`, `title`). It does not download the videos. Private/deleted entries or upstream playlist failures must be reported, not invented. Local directories are sorted by path, symlink directories are not followed, and supported video extensions are listed in command help.
+
+For "convert all videos in these subfolders to PDF", run `sources` per requested root and use the bundled `run` on each source with `--keep-output --pdf --json`. Use per-video destinations when names could collide. Process sequentially by default to avoid filling disk with many simultaneous media downloads; report partial failures and retain successful final outputs.
+
+For a conference folder or playlist site, `batch SOURCE --keep-output --pdf --json` creates per-video documents and a local `index.md`/`index.html` linking the successful entries; PDF is optional. Read the resulting JSON for failures. An assistant can improve summaries per presentation and edit the index into a conference reading site, using relative links to the actual generated documents. Preserve per-video source Markdown and avoid introducing a dependency on an AI account or hosted renderer.
+
+Only publish or upload a conference site if the user requests publication. Building a local site does not authorize hosting. After presenting the collection, ask whether the summaries, theme, column order and intro skip are right. Keep retained bundles through revisions, then clean each exact returned bundle once accepted/discarded. Clean intermediates per video as soon as its review is complete rather than allowing every video download to accumulate.

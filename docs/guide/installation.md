@@ -1,12 +1,12 @@
 # Install & prerequisites
 
-Choose the CLI if you want to run the tool directly. Choose the bundled `video-to-slides` skill if you want an assistant to extract material, write a clear summary and render HTML. Both contain the same platform-specific native binary. You can install both.
+Choose the CLI if you want to run the tool directly. Choose the bundled `skiptodeck` skill if you want an assistant to extract material, write a clear summary and render HTML. Both contain the same platform-specific native binary. You can install both.
 
 ## Download the correct build
 
 Use the landing page's platform selector. macOS, Linux and Windows each have amd64/x86-64 and arm64 builds. Select the CPU of the machine where the binary will run. macOS Intel uses amd64; Apple Silicon uses arm64.
 
-The CLI archive contains `skiptodeck` (`skiptodeck.exe` on Windows), installation information and third-party notices. The skill ZIP contains `video-to-slides/`, including its `bin/`, instructions, references and editable templates. Every archive has a SHA-256 entry in `SHA256SUMS`.
+The CLI archive contains `skiptodeck` (`skiptodeck.exe` on Windows), installation information and third-party notices. The skill ZIP contains `skiptodeck/`, including its `bin/`, instructions, references and editable templates. Every archive has a SHA-256 entry in `SHA256SUMS`.
 
 ## Install on macOS or Linux
 
@@ -45,7 +45,7 @@ From this repository after a [distribution build](development.md):
 ./scripts/install-skill.sh --source dist/releases
 # Explicit isolated destinations:
 ./scripts/install.sh --source dist/releases --bin-dir /your/bin --no-path
-./scripts/install-skill.sh --source dist/releases --dest /your/skills/video-to-slides
+./scripts/install-skill.sh --source dist/releases --dest /your/skills/skiptodeck
 ```
 
 ```powershell
@@ -57,7 +57,7 @@ The installer can use a published GitHub Release by default, or another download
 
 ## Native prerequisites
 
-**HTML conversion, help, template export and installation need only the binary.** Video extraction needs `ffmpeg` and `ffprobe` in PATH. Install native FFmpeg using your platform's package manager or native distribution. `skiptodeck doctor` reports whether it is available. You can also pass explicit `--ffmpeg` and `--ffprobe` paths to acquisition commands.
+**HTML/PDF conversion, help, template export and installation need only the binary.** Video extraction needs `ffmpeg` and `ffprobe` in PATH. Install native FFmpeg using your platform's package manager or native distribution. `skiptodeck doctor` reports whether it is available. You can also pass explicit `--ffmpeg` and `--ffprobe` paths to acquisition commands.
 
 Captions are downloaded directly by the native Go client. When local speech recognition is needed, configure a native whisper.cpp executable and compatible GGML model:
 
@@ -70,7 +70,7 @@ From the source checkout, `./scripts/setup-native.sh base.en` explicitly builds 
 
 ## Skill location, upgrades and removal
 
-The default skill directory is `${CODEX_HOME:-~/.codex}/skills/video-to-slides`. Override it with `--dest` / `-Dest` for another assistant. Restart the assistant after installation. The installed skill runs its own bundled binary and does not require the CLI in PATH.
+The default skill directory is `${CODEX_HOME:-~/.codex}/skills/skiptodeck`. Override it with `--dest` / `-Dest` for another assistant. Restart the assistant after installation. The installed **skiptodeck** skill runs its own bundled binary and does not require the CLI in PATH. Its description supports natural-language discovery for video-to-slides, PDF and conference/folder/playlist requests; explicit invocation spelling depends on the assistant host. Managed legacy `video-to-slides` installs are retired when installing the new default name; unrelated directories are left intact.
 
 Re-run an installer to upgrade. Managed skills carry `.skiptodeck-install.json`; the tool refuses to replace an unrelated existing directory. To remove the tool, delete the installed binary and/or skill directory, and remove the installer-added PATH line if it is no longer needed. Extracted material and optional speech dependencies are managed separately.
 

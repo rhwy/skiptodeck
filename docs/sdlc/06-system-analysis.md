@@ -119,3 +119,11 @@ See [DIST-001](08-distribution.md) for executable checks, observed outcomes and 
 **C13 / R22:** output theming and side selection can remain orthogonal while preserving content. Evidence covers all sixteen built-in combinations, exported/custom palette reuse, DOM/visual order, local-image embedding, source timestamps and Markdown immutability. Palette labels describe SkipToDeck adaptations rather than official endorsements. Familiar palette references are cited in the user guide. No claim is made that theming improves acquisition or transcript accuracy.
 
 The user authorizes the sprint refinement and push. Hosted integration and authentication results must be recorded literally in [SPRINT-001](09-sprint-closeout.md); existing broad quality gates remain distinct from that authorization.
+
+## U09 analysis
+
+**C14 / R23–R25:** unified packaging, absolute skip timing and managed output lifecycle are feasible without Python. Verification must prove source preservation, final link portability, retention/reuse and cleanup refusal; checking only file existence is insufficient. Default temporary runs intentionally trade cache retention for disk cleanup.
+
+**C15 / R26–R27:** native PDF and collection enumeration fit the compiled application. PDF is a dedicated layout, not a browser renderer; foreign-script coverage requires a suitable font. Public playlist access and YouTube acquisition remain network-dependent. Folder/batch failures must be explicit, not disguised as complete success.
+
+**C16 / R28:** the restrained static design and honest platform selector need visual/mobile/browser checks in addition to builds. Only the approved video is used for current smoke evidence; earlier video URLs are redacted rather than attributing historical outcomes to the new sample. Hosted native verification and Pages remain claims requiring observed runs. See [DELIVERY-001](10-deliverables.md).

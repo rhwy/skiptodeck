@@ -2,7 +2,7 @@ package pipeline
 
 import "time"
 
-var Version = "0.3.0"
+var Version = "0.4.0"
 
 const Schema = 1
 
@@ -16,6 +16,7 @@ type Config struct {
 	TranscriptFile   string        `json:"transcript_file,omitempty"`
 	OffsetMS         int64         `json:"offset_ms"`
 	PlayerParams     string        `json:"player_params"`
+	Skip             float64       `json:"skip_seconds,omitempty"`
 	Sample           float64       `json:"sample_seconds"`
 	Cooldown         float64       `json:"cooldown_seconds"`
 	Similarity       float64       `json:"similarity"`

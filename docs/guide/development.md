@@ -1,6 +1,6 @@
 # Build & release
 
-Building uses Go 1.26 and native shell/PowerShell tooling. Users of the compiled application do not need Go. No product, build script, installer, skill or site generator depends on Python. Optional host-only development tools are separate from the delivered workflow.
+Building uses Go 1.26 and native shell/PowerShell tooling. Users of the compiled application do not need Go. No product, build script, installer, skill or site generator depends on Python. PDF rendering is native Go with embedded Go fonts, not a headless browser. Optional host-only development tools are separate from the delivered workflow.
 
 ## Build and verify locally
 
@@ -31,7 +31,7 @@ The user guide's sources live in `docs/guide/`. The command-reference Markdown i
 go run ./cmd/dist --targets windows/amd64 --out dist/windows
 ```
 
-The default build creates macOS/Linux/Windows amd64 and arm64 targets, with one application executable per target. CLI and skill archives share that executable. The binaries embed the converter, themes and skill instructions. FFmpeg, whisper.cpp and models remain separate.
+The default build creates macOS/Linux/Windows amd64 and arm64 targets, with one application executable per target. CLI and `skiptodeck-skill_OS_ARCH.zip` archives share that executable. The skill folder is also named `skiptodeck`. The binaries embed the converter, themes and skill instructions. FFmpeg, whisper.cpp and models remain separate.
 
 The build disables CGO, trims source paths, strips symbols, fixes archive metadata and includes exact dependency notices. `dist/releases` contains twelve archives, `manifest.json` and `SHA256SUMS`. Reproducibility requires the same compiler, sources, module contents, target and version; cross-compilation is distinct from native execution.
 
@@ -49,7 +49,7 @@ The isolated installation check exercises CLI/skill upgrades, PATH with spaced/q
 ./scripts/preview-site.sh
 ```
 
-Open `http://127.0.0.1:8765/skiptodeck/`; stop the preview with Ctrl+C. `dist/site` includes the landing page, complete documentation, rendered theme/layout examples, installers and all distributions. Relative URLs work under the GitHub Pages project path. Source sample media is never copied into the public site; examples use original demonstration diagrams.
+Open `http://127.0.0.1:8765/skiptodeck/`; stop the preview with Ctrl+C. `dist/site` includes the landing page, complete documentation, rendered theme/layout examples, installers and all distributions. The site platform selector uses browser OS and available architecture hints; uncertain CPUs remain a user choice rather than treating MacIntel as proof of an Intel Mac. Relative URLs work under the GitHub Pages project path. Source sample media is never copied into the public site; examples use original demonstration diagrams.
 
 ## GitHub Actions and Pages
 

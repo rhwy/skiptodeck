@@ -12,10 +12,10 @@ import (
 func TestArchiveDeterminismAndExecutableMode(t *testing.T) {
 	root := t.TempDir()
 	dir := filepath.Join(root, "input")
-	os.MkdirAll(filepath.Join(dir, "video-to-slides/bin"), 0755)
-	name := "video-to-slides/bin/skiptodeck"
+	os.MkdirAll(filepath.Join(dir, "skiptodeck/bin"), 0755)
+	name := "skiptodeck/bin/skiptodeck"
 	os.WriteFile(filepath.Join(dir, name), []byte("example binary"), 0644)
-	os.WriteFile(filepath.Join(dir, "video-to-slides/SKILL.md"), []byte("example instructions"), 0644)
+	os.WriteFile(filepath.Join(dir, "skiptodeck/SKILL.md"), []byte("example instructions"), 0644)
 	for _, zipMode := range []bool{false, true} {
 		a, b := filepath.Join(root, "first"), filepath.Join(root, "second")
 		if err := archive(dir, a, zipMode); err != nil {

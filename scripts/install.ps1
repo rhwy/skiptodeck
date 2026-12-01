@@ -10,7 +10,7 @@ $ErrorActionPreference = 'Stop'
 $arch = [System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture.ToString().ToLowerInvariant()
 if ($arch -eq 'x64') { $arch = 'amd64' }
 if ($arch -notin @('amd64', 'arm64')) { throw 'Unsupported CPU' }
-$name = if ($Skill) { "video-to-slides_windows_$arch.zip" } else { "skiptodeck_windows_$arch.zip" }
+$name = if ($Skill) { "skiptodeck-skill_windows_$arch.zip" } else { "skiptodeck_windows_$arch.zip" }
 $tmp = Join-Path ([System.IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString())
 New-Item -ItemType Directory -Path $tmp | Out-Null
 try {
@@ -25,7 +25,7 @@ try {
  if ($actual -ne $expected) { throw 'Checksum mismatch' }
  Expand-Archive (Join-Path $tmp $name) (Join-Path $tmp 'package')
  if ($Skill) {
-  $tool = Join-Path $tmp 'package\video-to-slides\bin\skiptodeck.exe'
+  $tool = Join-Path $tmp 'package\skiptodeck\bin\skiptodeck.exe'
   if ($Dest) { & $tool install-skill --dest $Dest } else { & $tool install-skill }
  } else {
   $tool = Join-Path $tmp 'package\skiptodeck.exe'

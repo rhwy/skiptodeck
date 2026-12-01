@@ -332,6 +332,9 @@ func Extract(ctx context.Context, source string, cfg Config) (string, *Manifest,
 			I, E    []string
 			Import  string
 		}{cfg.Sample, cfg.Cooldown, cfg.Similarity, cfg.Include, cfg.Exclude, cfg.SlidesFrom + importSignature})
+		if cfg.Skip > 0 {
+			k = key([]any{k, "skip-v1", cfg.Skip})
+		}
 		if cfg.Focus != "" {
 			k = key([]string{k, "focus-v1", cfg.Focus})
 		}
@@ -537,6 +540,12 @@ func validateConfig(c Config) error {
 	}
 	if c.TranscriptSource == "file" && c.TranscriptFile == "" {
 		return fmt.Errorf("file mode requires --transcript-file")
+	}
+	if c.Skip < 0 || math.IsNaN(c.Skip) || math.IsInf(c.Skip, 0) {
+		return fmt.Errorf("--skip must be a finite nonnegative number of seconds")
+	}
+	if c.Skip > 0 && c.SlidesFrom != "" {
+		return fmt.Errorf("--skip applies to video detection, not --slides-from imports")
 	}
 	if c.Sample <= 0 || c.Cooldown < 0 || c.Similarity <= 0 || c.Similarity >= 1 || c.Timeout <= 0 || math.IsNaN(c.Sample) || math.IsInf(c.Sample, 0) || math.IsNaN(c.Cooldown) || math.IsInf(c.Cooldown, 0) || math.IsNaN(c.Similarity) || math.IsInf(c.Similarity, 0) {
 		return fmt.Errorf("invalid sampling, similarity, cooldown or timeout")

@@ -49,10 +49,10 @@ jobs:
           ./scripts/install.ps1 -Source dist/native -BinDir "$temp/bin" -NoPath
           if ($LASTEXITCODE -ne 0) { throw 'CLI installer failed' }
           & "$temp/bin/skiptodeck.exe" --version
-          ./scripts/install.ps1 -Skill -Source dist/native -Dest "$temp/video-to-slides"
-          ./scripts/install.ps1 -Skill -Source dist/native -Dest "$temp/video-to-slides"
-          & "$temp/video-to-slides/bin/skiptodeck.exe" --version
-          if (-not (Test-Path "$temp/video-to-slides/SKILL.md")) { throw 'Missing skill' }
+          ./scripts/install.ps1 -Skill -Source dist/native -Dest "$temp/skiptodeck"
+          ./scripts/install.ps1 -Skill -Source dist/native -Dest "$temp/skiptodeck"
+          & "$temp/skiptodeck/bin/skiptodeck.exe" --version
+          if (-not (Test-Path "$temp/skiptodeck/SKILL.md")) { throw 'Missing skill' }
           Remove-Item -Recurse -Force $temp
   package:
     needs: verify

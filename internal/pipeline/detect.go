@@ -174,7 +174,15 @@ func Detect(ctx context.Context, video, root string, duration int64, c Config) (
 	}
 	defer os.RemoveAll(tmp)
 	pattern := filepath.Join(tmp, "frame_%07d.jpg")
-	cmd := exec.CommandContext(ctx, c.FFmpeg, "-v", "error", "-i", video, "-vf", fmt.Sprintf("fps=1/%.6f:round=down", c.Sample), "-pix_fmt", "yuvj420p", "-q:v", "2", pattern)
+	if c.Skip < 0 || math.IsNaN(c.Skip) || math.IsInf(c.Skip, 0) || int64(c.Skip*1000) >= duration {
+		return nil, fmt.Errorf("--skip must be inside the video duration")
+	}
+	args := []string{"-v", "error"}
+	if c.Skip > 0 {
+		args = append(args, "-ss", fmt.Sprintf("%.6f", c.Skip))
+	}
+	args = append(args, "-i", video, "-vf", fmt.Sprintf("fps=1/%.6f:round=down", c.Sample), "-pix_fmt", "yuvj420p", "-q:v", "2", pattern)
+	cmd := exec.CommandContext(ctx, c.FFmpeg, args...)
 	var errors strings.Builder
 	cmd.Stderr = &errors
 	if e = cmd.Run(); e != nil {
@@ -197,7 +205,7 @@ func Detect(ctx context.Context, video, root string, duration int64, c Config) (
 		if e = ctx.Err(); e != nil {
 			return nil, e
 		}
-		ts := int64(float64(i) * c.Sample * 1000)
+		ts := int64(c.Skip*1000) + int64(float64(i)*c.Sample*1000)
 		if accepted >= 0 && float64(ts-accepted) < c.Cooldown*1000 {
 			continue
 		}

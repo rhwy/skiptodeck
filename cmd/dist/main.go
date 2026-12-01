@@ -83,7 +83,7 @@ func build() error {
 			name += ".exe"
 		}
 		cli := filepath.Join(work, goos+"_"+arch, "cli")
-		skill := filepath.Join(work, goos+"_"+arch, "skill", "video-to-slides")
+		skill := filepath.Join(work, goos+"_"+arch, "skill", "skiptodeck")
 		if err = os.MkdirAll(cli, 0755); err != nil {
 			return err
 		}
@@ -117,7 +117,7 @@ func build() error {
 			dir := cli
 			zipMode := goos == "windows"
 			if kind == "skill" {
-				stem = "video-to-slides"
+				stem = "skiptodeck-skill"
 				dir = filepath.Dir(skill)
 				zipMode = true
 			}
@@ -145,6 +145,12 @@ func build() error {
 	}
 	if err = os.WriteFile(filepath.Join(*out, "SHA256SUMS"), []byte(sums.String()), 0644); err != nil {
 		return err
+	}
+	legacy, _ := filepath.Glob(filepath.Join(*out, "video-to-slides_*.zip"))
+	for _, path := range legacy {
+		if err = os.Remove(path); err != nil {
+			return err
+		}
 	}
 	b, err := json.MarshalIndent(manifest, "", "  ")
 	if err != nil {
@@ -274,6 +280,14 @@ func notices() ([]byte, error) {
 				out.WriteString("\n")
 				found = true
 			}
+		}
+		if m.Path == "golang.org/x/image" {
+			b, e := os.ReadFile(filepath.Join(m.Dir, "font/gofont/ttfs/README"))
+			if e != nil {
+				return nil, e
+			}
+			out.WriteString("\n=== Embedded Go fonts ===\n")
+			out.Write(b)
 		}
 		if !found {
 			return nil, fmt.Errorf("no license notice found for %s", m.Path)

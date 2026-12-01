@@ -14,6 +14,7 @@ import (
 	"syscall"
 	"time"
 
+	"sliders.local/sliders/internal/delivery"
 	p "sliders.local/sliders/internal/pipeline"
 	"sliders.local/sliders/internal/presentation"
 )
@@ -58,11 +59,11 @@ func run(ctx context.Context, args []string) int {
 		return 0
 	}
 	cmd := args[0]
-	if cmd == "html" || cmd == "templates" || cmd == "themes" || cmd == "install" || cmd == "install-skill" {
+	if cmd == "pdf" || cmd == "sources" || cmd == "clean-output" || cmd == "html" || cmd == "templates" || cmd == "themes" || cmd == "install" || cmd == "install-skill" {
 		return presentationCommand(ctx, cmd, args[1:])
 	}
 	switch cmd {
-	case "run", "extract", "prepare", "rewrite", "validate", "render", "doctor", "clean-cache":
+	case "batch", "run", "extract", "prepare", "rewrite", "validate", "render", "doctor", "clean-cache":
 	default:
 		fmt.Fprintln(os.Stderr, "Unknown command:", cmd, "\nRun skiptodeck help to see available commands.")
 		return 2
@@ -74,18 +75,23 @@ func run(ctx context.Context, args []string) int {
 	var cfg p.Config
 	var inc, exc list
 	var rewrite, input, output, endpoint, model, keyEnv string
-	var images, jsonMode, makeHTML bool
+	var images, jsonMode, makeHTML, makePDF, keepOutput bool
+	var destination, pdfFont string
 	var layout, sides string
 	var contextSeconds float64
 	var words int
 	fs.BoolVar(&jsonMode, "json", false, "print one machine-readable result to stdout")
-	if cmd == "run" || cmd == "render" || cmd == "rewrite" {
+	if cmd == "batch" || cmd == "run" || cmd == "render" || cmd == "rewrite" {
 		fs.BoolVar(&makeHTML, "html", true, "also produce HTML alongside the Markdown")
 		htmlFlags(fs, &layout, &sides)
+		fs.BoolVar(&makePDF, "pdf", false, "also create a native PDF reading document")
+		fs.StringVar(&pdfFont, "pdf-font", "", "optional TrueType font path for additional Unicode scripts")
 	}
-	if cmd == "run" || cmd == "extract" {
+	if cmd == "batch" || cmd == "run" || cmd == "extract" {
 
-		fs.StringVar(&cfg.Out, "out", "output", "base output directory; each source gets its own bundle folder")
+		fs.StringVar(&destination, "out", ".", "final document/image destination (default current directory)")
+		fs.BoolVar(&keepOutput, "keep-output", false, "retain the managed source bundle/video for agent review; otherwise use and remove system-temp work")
+		fs.Float64Var(&cfg.Skip, "skip", 0, "skip the first N seconds before frame detection and delivered speech; keep original source timestamps")
 		fs.StringVar(&cfg.Only, "only", "all", "all, slides or transcript; run produces notes when all material is requested")
 		fs.BoolVar(&cfg.Force, "refresh", false, "refresh slides/transcript while retaining verified cached media")
 		fs.StringVar(&cfg.Language, "language", "en", "caption / ASR language")
@@ -107,7 +113,7 @@ func run(ctx context.Context, args []string) int {
 		fs.StringVar(&cfg.FFprobe, "ffprobe", env("SLIDERS_FFPROBE", "ffprobe"), "ffprobe executable")
 		fs.BoolVar(&cfg.ASROnError, "asr-on-caption-error", false, "allow ASR after caption transport/access errors")
 		fs.DurationVar(&cfg.Timeout, "timeout", 2*time.Minute, "timeout per network stage, e.g. 30s or 2m")
-		if cmd == "run" {
+		if cmd == "run" || cmd == "batch" {
 			fs.StringVar(&endpoint, "rewrite-endpoint", os.Getenv("SLIDERS_MODEL_ENDPOINT"), "optional exact model endpoint; sends prepared transcript and images when configured")
 			fs.StringVar(&model, "rewrite-model", os.Getenv("SLIDERS_REWRITE_MODEL"), "model identifier for optional rewriting")
 			fs.StringVar(&keyEnv, "rewrite-key-env", "SLIDERS_API_KEY", "environment variable holding optional model API key")
@@ -131,6 +137,9 @@ func run(ctx context.Context, args []string) int {
 	if cmd == "render" {
 		fs.StringVar(&output, "output", "", "Markdown output path")
 	}
+	if cmd == "render" || cmd == "rewrite" {
+		fs.StringVar(&destination, "out", ".", "final document/image destination (default current directory)")
+	}
 	pos, e := parseCommandArgs(fs, args)
 	if e != nil {
 		if e == flag.ErrHelp {
@@ -139,7 +148,11 @@ func run(ctx context.Context, args []string) int {
 		fmt.Fprintf(os.Stderr, "%v\nUse skiptodeck %s --help for options and examples.\n", e, cmd)
 		return 2
 	}
+	if cmd == "batch" {
+		return batchCommand(ctx, pos, fs, destination, jsonMode)
+	}
 	result := map[string]any{"command": cmd, "status": "complete"}
+	var workspace delivery.Workspace
 	var err error
 	phase := ""
 	if cmd == "doctor" {
@@ -168,6 +181,17 @@ func run(ctx context.Context, args []string) int {
 	} else {
 		switch cmd {
 		case "run", "extract":
+			if (cmd == "extract" || cfg.Only != "all") && !keepOutput {
+				fmt.Fprintln(os.Stderr, "acquisition-only/partial modes require --keep-output; use run for clean final documents")
+				return 2
+			}
+			workspace, err = delivery.New(destination, keepOutput)
+			if err != nil {
+				fmt.Fprintln(os.Stderr, err)
+				return 4
+			}
+			defer workspace.Close()
+			cfg.Out = workspace.Base
 			phase = "acquisition"
 			cfg.Include = inc
 			cfg.Exclude = exc
@@ -176,6 +200,11 @@ func run(ctx context.Context, args []string) int {
 			}
 			var m *p.Manifest
 			pos, m, err = p.Extract(ctx, pos, cfg)
+			if keepOutput && m != nil && pos != "" {
+				if e := delivery.Mark(pos, delivery.Files{}); e != nil && err == nil {
+					err = e
+				}
+			}
 			if m != nil {
 				result["stages"] = m.Stages
 				result["warnings"] = m.Warnings
@@ -236,19 +265,66 @@ func run(ctx context.Context, args []string) int {
 			result["bundle"] = pos
 		}
 	}
-	if err == nil && makeHTML && (cmd != "run" || cfg.Only == "all") {
+	var final delivery.Files
+	if err == nil && ((cmd == "run" && cfg.Only == "all") || ((cmd == "render" || cmd == "rewrite") && output == "")) {
+		phase = "delivery"
+		final, err = delivery.Export(pos, destination)
+		if err == nil {
+			result["markdown"] = final.Markdown
+			result["transcript"] = final.Transcript
+			result["images"] = final.Images
+		}
+	}
+	if err == nil && (makeHTML || makePDF) && (cmd != "run" || cfg.Only == "all") {
 		md := output
+		if final.Markdown != "" {
+			md = final.Markdown
+		}
 		if md == "" {
 			md = filepath.Join(pos, "derived/notes.md")
 		}
-		html := strings.TrimSuffix(md, filepath.Ext(md)) + ".html"
 		phase = "render"
-		err = presentation.Convert(md, html, presentation.Options{Template: layout, Layout: sides, EmbedImages: true})
+		opt := presentation.Options{Template: layout, Layout: sides, EmbedImages: true}
+		if makeHTML {
+			html := strings.TrimSuffix(md, filepath.Ext(md)) + ".html"
+			err = presentation.Convert(md, html, opt)
+			if err == nil {
+				final.HTML = html
+				result["html"] = html
+			}
+		}
+		if err == nil && makePDF {
+			pdf := strings.TrimSuffix(md, filepath.Ext(md)) + ".pdf"
+			err = presentation.PDF(md, pdf, opt, pdfFont)
+			if err == nil {
+				final.PDF = pdf
+				result["pdf"] = pdf
+			}
+		}
 		result["markdown"] = md
-		result["html"] = html
 		result["theme"] = layout
 		result["layout"] = sides
 	}
+	if cmd == "run" && keepOutput && final.Markdown != "" && err == nil {
+		err = delivery.Mark(pos, final)
+		result["intermediates"] = "retained; clean-output BUNDLE after review"
+	}
+	if (cmd == "render" || cmd == "rewrite") && final.Markdown != "" && err == nil {
+		if _, e := os.Stat(filepath.Join(pos, ".skiptodeck-work.json")); e == nil {
+			err = delivery.Mark(pos, final)
+		}
+	}
+	if workspace.Temporary {
+		cleanupErr := workspace.Close()
+		delete(result, "bundle")
+		if cleanupErr != nil && err == nil {
+			err = cleanupErr
+		}
+		if cleanupErr == nil {
+			result["intermediates"] = "removed"
+		}
+	}
+
 	code := 0
 
 	if err != nil {
@@ -269,7 +345,7 @@ func run(ctx context.Context, args []string) int {
 		if cmd == "validate" || cmd == "rewrite" || cmd == "render" || cmd == "prepare" {
 			code = 6
 		}
-		if phase == "prepare" || phase == "rewrite" || phase == "render" {
+		if phase == "prepare" || phase == "rewrite" || phase == "render" || phase == "delivery" {
 			code = 6
 		}
 		if cmd == "doctor" {

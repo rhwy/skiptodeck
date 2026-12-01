@@ -17,7 +17,7 @@ while [ "$#" -gt 0 ]; do
 done
 case $(uname -s) in Darwin) target_os=darwin ;; Linux) target_os=linux ;; *) printf 'Use install.ps1 on Windows.\n' >&2; exit 1 ;; esac
 case $(uname -m) in arm64|aarch64) target_arch=arm64 ;; x86_64|amd64) target_arch=amd64 ;; *) printf 'Unsupported CPU\n' >&2; exit 1 ;; esac
-if [ "$kind" = skill ]; then archive="video-to-slides_${target_os}_${target_arch}.zip"; else archive="skiptodeck_${target_os}_${target_arch}.tar.gz"; fi
+if [ "$kind" = skill ]; then archive="skiptodeck-skill_${target_os}_${target_arch}.zip"; else archive="skiptodeck_${target_os}_${target_arch}.tar.gz"; fi
 tmp=$(mktemp -d "${TMPDIR:-/tmp}/skiptodeck-install.XXXXXXXX")
 trap 'rm -rf "$tmp"' EXIT HUP INT TERM
 fetch() {
@@ -33,7 +33,7 @@ if command -v sha256sum >/dev/null 2>&1; then actual=$(sha256sum "$tmp/$archive"
 [ "$actual" = "$expected" ] || { printf 'Checksum mismatch\n' >&2; exit 1; }
 if [ "$kind" = skill ]; then
  unzip -q "$tmp/$archive" -d "$tmp/package"
- tool="$tmp/package/video-to-slides/bin/skiptodeck"
+ tool="$tmp/package/skiptodeck/bin/skiptodeck"
  chmod +x "$tool"
  if [ -n "$dest" ]; then "$tool" install-skill --dest "$dest"; else "$tool" install-skill; fi
 else

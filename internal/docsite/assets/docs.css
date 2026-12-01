@@ -1,10 +1,10 @@
 :root {
-  --ink: #252722;
-  --muted: #62665d;
-  --accent: #b63824;
-  --line: #deded3;
-  --bg: #faf9f5;
-  --code: #f0f0e9;
+  --ink: #24362f;
+  --muted: #637168;
+  --accent: #315e51;
+  --line: #dce3db;
+  --bg: #fcfdf9;
+  --code: #eff4e9;
 }
 * {
   box-sizing: border-box;
@@ -335,4 +335,14 @@ footer p {
   html {
     scroll-behavior: auto;
   }
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.wordmark img {
+  width: 28px;
+  height: 28px;
 }

@@ -4,26 +4,26 @@ There are three distinct outputs: source speech, a complete edited transcript, a
 
 ## Start without AI
 
-`run` produces a usable illustrated transcript. `derived/transcript.md` preserves source speech, organized by slide timestamps and readable paragraph boundaries. `derived/notes.md` and HTML initially present that source unless a valid complete edit exists or a model endpoint is explicitly configured.
+`run` produces a usable illustrated transcript. The final `.transcript.md` preserves source speech, organized by slide timestamps and readable paragraph boundaries. The final `.md` and HTML initially present that source unless a valid complete edit exists or a model endpoint is explicitly configured.
 
 The tool tidies whitespace and timing; it does not claim to repair recognition accuracy. Original captions/ASR cues and fine timing remain in the bundle.
 
 ## Use the bundled skill
 
-Install `video-to-slides` as described in [installation](installation.md), restart the assistant, and ask it to use the skill:
+Install `skiptodeck` as described in [installation](installation.md), restart the assistant, and ask it to use the skill:
 
-> Use video-to-slides on this presentation. Preserve the source transcript, write a clear illustrated summary in Markdown, then render it with Solarized Dark and slides on the right.
+> Use skiptodeck on this presentation. Preserve the source transcript, write a clear illustrated summary in Markdown, then render it with Solarized Dark and slides on the right.
 
-The skill runs its bundled native tool, reads the source bundle and slide images, and writes a separate `derived/summary.md`. It preserves occurrence order, image references and timestamp links. It then converts that Markdown to HTML. The assistant should mark the document as an AI summary, retain concrete source-grounded claims/examples, and flag ambiguity instead of inventing missing speech.
+The skill runs `run SOURCE --keep-output --json` with its bundled native tool, reads the retained source bundle and final slide images, and writes a separate `summary.md` in the final destination. It preserves occurrence order, image references and timestamp links. It then converts that Markdown to HTML. The assistant should mark the document as an AI summary, retain concrete source-grounded claims/examples, and flag ambiguity instead of inventing missing speech.
 
 A summary does not need the complete-edit JSON contract:
 
 ```sh
-skiptodeck html output/VIDEO_ID/derived/summary.md \
+skiptodeck html summary.md \
   --theme solarized-dark --layout slides-right
 ```
 
-Markdown must always be delivered alongside the HTML. Keep the original transcript available for checking.
+Markdown must always be delivered alongside HTML/PDF. The agent asks whether the output is satisfactory, offers another theme, column order, intro skip or summary detail, and keeps evidence during revisions. Once accepted/discarded and no further adjustment is wanted, it uses `clean-output` on the exact returned bundle; final documents/images remain. Explicit requests to retain evidence take priority. Keep the original transcript available for checking.
 
 ## Make a complete faithful edit
 
@@ -68,3 +68,9 @@ Set the key in the named environment variable; do not put it in Markdown or scri
 | `SKIPTODECK_DOWNLOAD_BASE` | Installer download source |
 
 The established `SLIDERS_*` names remain supported for compatibility. Avoid publishing credentials, raw media or personal environment settings with a generated guide or bundle.
+
+## PDFs and collections
+
+For “convert this video to PDF”, use `run SOURCE --keep-output --pdf --json`, then render the source-grounded summary with `pdf summary.md`. Native PDF supports the named palette, side selection, local images and Unicode fonts without a browser. Use `--pdf-font PATH.ttf` for scripts outside the embedded font's coverage; unsupported glyphs are reported. Custom HTML templates can supply palette colors, but arbitrary HTML/CSS is not interpreted as PDF layout.
+
+For folders or conference playlists, the skill can enumerate with `sources`, convert via `batch`, summarize each successful presentation and improve the generated reading index. It must preserve per-video failures and Markdown sources. Local site creation does not authorize public hosting; publish only when the user requests publication. Review and clean owned intermediates per presentation rather than keeping many large video downloads indefinitely.

@@ -1,6 +1,6 @@
 # Command reference
 
-Generated from SkipToDeck 0.3.0. Run `skiptodeck COMMAND --help` for the same options inline.
+Generated from SkipToDeck 0.4.0. Run `skiptodeck COMMAND --help` for the same options inline.
 
 ## Global controls
 
@@ -11,11 +11,127 @@ skiptodeck run 'YOUTUBE_URL' --focus top-right
 skiptodeck html summary.md --theme github --layout slides-right
 skiptodeck themes --export my-themes
 ```
+## batch
+
+Convert a folder/playlist and create a local reading site
+
+Recursively enumerate local videos or a public YouTube playlist, convert sequentially, and create index.md/index.html alongside each video's Markdown/HTML/images and optional PDF. Temporary work is cleaned per video unless --keep-output is set. Per-video failures remain visible in JSON; successful documents are preserved.
+
+```text
+skiptodeck batch SOURCE [options]
+```
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `--asr-on-caption-error[=BOOL]` | false | allow ASR after caption transport/access errors |
+| `--caption-kind VALUE` | auto | auto prefers manual tracks in the requested language; or require manual / automatic |
+| `--cooldown VALUE` | 10 | minimum seconds between accepted frames; 0 allows rapid successive changes |
+| `--exclude VALUE` | — | ignore rectangle x1,y1-x2,y2 in pixels or percentages; repeatable |
+| `--ffmpeg VALUE` | ffmpeg | FFmpeg executable |
+| `--ffprobe VALUE` | ffprobe | ffprobe executable |
+| `--focus VALUE` | — | compare one quarter: top-left, top-right, bottom-left, bottom-right; saves full frames; cannot combine with include/exclude |
+| `--html[=BOOL]` | true | also produce HTML alongside the Markdown |
+| `--include VALUE` | — | compare rectangle x1,y1-x2,y2 in pixels or percentages; repeat to include several regions |
+| `--json[=BOOL]` | false | print one machine-readable result to stdout |
+| `--keep-output[=BOOL]` | false | retain the managed source bundle/video for agent review; otherwise use and remove system-temp work |
+| `--language VALUE` | en | caption / ASR language |
+| `--layout VALUE` | slides-left | column/reading order: slides-left or slides-right; independent of the theme |
+| `--model VALUE` | — | compatible local whisper.cpp GGML model file, required for ASR |
+| `--offset-ms VALUE` | 0 | offset for imported caption timestamps |
+| `--only VALUE` | all | all, slides or transcript; run produces notes when all material is requested |
+| `--out VALUE` | . | final document/image destination (default current directory) |
+| `--pdf[=BOOL]` | false | also create a native PDF reading document |
+| `--pdf-font VALUE` | — | optional TrueType font path for additional Unicode scripts |
+| `--player-params VALUE` | 2AMB | YouTube player parameter (discovery-tested default) |
+| `--refresh[=BOOL]` | false | refresh slides/transcript while retaining verified cached media |
+| `--rewrite-endpoint VALUE` | — | optional exact model endpoint; sends prepared transcript and images when configured |
+| `--rewrite-key-env VALUE` | SLIDERS_API_KEY | environment variable holding optional model API key |
+| `--rewrite-model VALUE` | — | model identifier for optional rewriting |
+| `--sample-interval VALUE` | 1 | sample one frame every N seconds; smaller values catch faster transitions |
+| `--similarity VALUE` | 0.85 | accept below this SSIM similarity (0..1); lower requires a bigger change |
+| `--skip VALUE` | 0 | skip the first N seconds before frame detection and delivered speech; keep original source timestamps |
+| `--slides-from VALUE` | — | legacy directory containing slides.tsv and numbered JPEGs |
+| `--template VALUE` | reader | alias for --theme; accepts an exported/custom Go HTML template path |
+| `--theme VALUE` | reader | built-in palette: reader, studio, paper, solarized-light, solarized-dark, monokai, ubuntu, github (or custom template file) |
+| `--timeout VALUE` | 2m0s | timeout per network stage, e.g. 30s or 2m |
+| `--transcript-file VALUE` | — | SRT or VTT file (implies file mode) |
+| `--transcript-source VALUE` | auto | auto prefers captions then configured local ASR when absent; or require captions, asr or file |
+| `--whisper VALUE` | whisper-cli | native whisper.cpp executable name or full path |
+| `--with-images[=BOOL]` | true | send slide images to configured model |
+
+### Examples
+```sh
+skiptodeck batch ./conference --pdf --skip 20 --focus top-left
+skiptodeck batch 'PLAYLIST_URL' --keep-output --json
+```
+## sources
+
+List videos in a recursive folder or YouTube playlist
+
+Enumerate without downloading. Local extensions: mp4, mkv, webm, mov, m4v, avi, mpeg, mpg. Symlink directories/hidden folders are not followed. Public playlists require a URL with list=ID; inaccessible playlists fail explicitly.
+
+```text
+skiptodeck sources SOURCE [options]
+```
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `--json[=BOOL]` | false | machine-readable result |
+
+### Examples
+```sh
+skiptodeck sources ./conference --json
+skiptodeck sources 'PLAYLIST_URL' --json
+```
+## pdf
+
+Create a native PDF reading document plus companion HTML
+
+Render local images and corresponding speech with embedded Unicode fonts, bounded pagination, the selected palette and column order. No browser, Python or external PDF program is needed. Custom HTML/CSS is not interpreted as PDF layout. Remote images must first be saved locally; use --pdf-font for a suitable additional TrueType font. The input Markdown remains available.
+
+```text
+skiptodeck pdf FILE.md [options]
+```
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `--embed-images[=BOOL]` | true | embed local raster images in portable HTML |
+| `--json[=BOOL]` | false | machine-readable result |
+| `--layout VALUE` | slides-left | column/reading order: slides-left or slides-right; independent of the theme |
+| `--output VALUE` | — | HTML output (defaults beside input Markdown) |
+| `--pdf[=BOOL]` | false | also render native PDF |
+| `--pdf-font VALUE` | — | TrueType font path for additional Unicode scripts |
+| `--template VALUE` | reader | alias for --theme; accepts an exported/custom Go HTML template path |
+| `--theme VALUE` | reader | built-in palette: reader, studio, paper, solarized-light, solarized-dark, monokai, ubuntu, github (or custom template file) |
+
+### Examples
+```sh
+skiptodeck pdf notes.md --theme github --layout slides-right
+skiptodeck pdf summary.md --output reading.pdf --pdf-font /path/font.ttf
+```
+## clean-output
+
+Remove an owned retained bundle, preserving final documents
+
+Remove only a managed bundle returned by run --keep-output, after checking exported final documents still exist outside it. Use after agent review/adjustments are complete. Never target a source video or unrelated directory. Failed managed acquisitions can also be explicitly discarded.
+
+```text
+skiptodeck clean-output BUNDLE [options]
+```
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `--json[=BOOL]` | false | machine-readable result |
+
+### Examples
+```sh
+skiptodeck clean-output output/VIDEO_ID --json
+```
 ## run
 
 Extract, align and produce Markdown + HTML
 
-Start here for a YouTube URL or local video. The default workflow acquires slides and speech, prepares timestamp alignment, and writes derived/transcript.md, notes.md and notes.html. Native FFmpeg/ffprobe are required for video; ASR additionally needs whisper.cpp and a model.
+Start here for a YouTube URL or local video. The default workflow acquires slides and speech, prepares timestamp alignment, and publishes named .transcript.md, .md, .html and .images in the current directory, using system-temp work by default. Native FFmpeg/ffprobe are required for video; ASR additionally needs whisper.cpp and a model.
 
 ```text
 skiptodeck run SOURCE [options]
@@ -33,12 +149,15 @@ skiptodeck run SOURCE [options]
 | `--html[=BOOL]` | true | also produce HTML alongside the Markdown |
 | `--include VALUE` | — | compare rectangle x1,y1-x2,y2 in pixels or percentages; repeat to include several regions |
 | `--json[=BOOL]` | false | print one machine-readable result to stdout |
+| `--keep-output[=BOOL]` | false | retain the managed source bundle/video for agent review; otherwise use and remove system-temp work |
 | `--language VALUE` | en | caption / ASR language |
 | `--layout VALUE` | slides-left | column/reading order: slides-left or slides-right; independent of the theme |
 | `--model VALUE` | — | compatible local whisper.cpp GGML model file, required for ASR |
 | `--offset-ms VALUE` | 0 | offset for imported caption timestamps |
 | `--only VALUE` | all | all, slides or transcript; run produces notes when all material is requested |
-| `--out VALUE` | output | base output directory; each source gets its own bundle folder |
+| `--out VALUE` | . | final document/image destination (default current directory) |
+| `--pdf[=BOOL]` | false | also create a native PDF reading document |
+| `--pdf-font VALUE` | — | optional TrueType font path for additional Unicode scripts |
 | `--player-params VALUE` | 2AMB | YouTube player parameter (discovery-tested default) |
 | `--refresh[=BOOL]` | false | refresh slides/transcript while retaining verified cached media |
 | `--rewrite-endpoint VALUE` | — | optional exact model endpoint; sends prepared transcript and images when configured |
@@ -46,6 +165,7 @@ skiptodeck run SOURCE [options]
 | `--rewrite-model VALUE` | — | model identifier for optional rewriting |
 | `--sample-interval VALUE` | 1 | sample one frame every N seconds; smaller values catch faster transitions |
 | `--similarity VALUE` | 0.85 | accept below this SSIM similarity (0..1); lower requires a bigger change |
+| `--skip VALUE` | 0 | skip the first N seconds before frame detection and delivered speech; keep original source timestamps |
 | `--slides-from VALUE` | — | legacy directory containing slides.tsv and numbered JPEGs |
 | `--template VALUE` | reader | alias for --theme; accepts an exported/custom Go HTML template path |
 | `--theme VALUE` | reader | built-in palette: reader, studio, paper, solarized-light, solarized-dark, monokai, ubuntu, github (or custom template file) |
@@ -57,8 +177,8 @@ skiptodeck run SOURCE [options]
 
 ### Examples
 ```sh
-skiptodeck run 'https://www.youtube.com/watch?v=JNexz3Tbiu8' --focus top-right
-skiptodeck run 'YOUTUBE_URL' --theme solarized-dark --layout slides-right
+skiptodeck run 'https://youtu.be/8heRXDyKc78?si=YW6ykGXXZE2cM8on' --focus top-left --skip 20
+skiptodeck run 'YOUTUBE_URL' --pdf --theme solarized-dark --layout slides-right
 skiptodeck run talk.mp4 --transcript-file captions.srt --offset-ms 1500
 skiptodeck run talk.mp4 --transcript-source asr --whisper /path/whisper-cli --model /path/ggml-base.en.bin
 ```
@@ -66,7 +186,7 @@ skiptodeck run talk.mp4 --transcript-source asr --whisper /path/whisper-cli --mo
 
 Acquire slides and/or speech as a reusable bundle
 
-Acquisition only: preserve slide occurrences, timestamps, raw captions and transcript JSON. Use run for a ready-to-read result, or prepare and render afterwards. --only slides/transcript limits acquisition; verified cached media is reused.
+Acquisition only (requires --keep-output): preserve slide occurrences, timestamps, raw captions and transcript JSON. Use run for a ready-to-read result, or prepare and render afterwards. --only slides/transcript limits acquisition; verified cached media is reused.
 
 ```text
 skiptodeck extract SOURCE [options]
@@ -83,15 +203,17 @@ skiptodeck extract SOURCE [options]
 | `--focus VALUE` | — | compare one quarter: top-left, top-right, bottom-left, bottom-right; saves full frames; cannot combine with include/exclude |
 | `--include VALUE` | — | compare rectangle x1,y1-x2,y2 in pixels or percentages; repeat to include several regions |
 | `--json[=BOOL]` | false | print one machine-readable result to stdout |
+| `--keep-output[=BOOL]` | false | retain the managed source bundle/video for agent review; otherwise use and remove system-temp work |
 | `--language VALUE` | en | caption / ASR language |
 | `--model VALUE` | — | compatible local whisper.cpp GGML model file, required for ASR |
 | `--offset-ms VALUE` | 0 | offset for imported caption timestamps |
 | `--only VALUE` | all | all, slides or transcript; run produces notes when all material is requested |
-| `--out VALUE` | output | base output directory; each source gets its own bundle folder |
+| `--out VALUE` | . | final document/image destination (default current directory) |
 | `--player-params VALUE` | 2AMB | YouTube player parameter (discovery-tested default) |
 | `--refresh[=BOOL]` | false | refresh slides/transcript while retaining verified cached media |
 | `--sample-interval VALUE` | 1 | sample one frame every N seconds; smaller values catch faster transitions |
 | `--similarity VALUE` | 0.85 | accept below this SSIM similarity (0..1); lower requires a bigger change |
+| `--skip VALUE` | 0 | skip the first N seconds before frame detection and delivered speech; keep original source timestamps |
 | `--slides-from VALUE` | — | legacy directory containing slides.tsv and numbered JPEGs |
 | `--timeout VALUE` | 2m0s | timeout per network stage, e.g. 30s or 2m |
 | `--transcript-file VALUE` | — | SRT or VTT file (implies file mode) |
@@ -100,9 +222,9 @@ skiptodeck extract SOURCE [options]
 
 ### Examples
 ```sh
-skiptodeck extract 'YOUTUBE_URL' --only slides --focus top-right
-skiptodeck extract 'YOUTUBE_URL' --only transcript --caption-kind manual
-skiptodeck extract 'YOUTUBE_URL' --include '35%,0%-100%,80%' --cooldown 5
+skiptodeck extract 'YOUTUBE_URL' --only slides --focus top-right --keep-output
+skiptodeck extract 'YOUTUBE_URL' --only transcript --caption-kind manual --keep-output
+skiptodeck extract 'YOUTUBE_URL' --include '35%,0%-100%,80%' --cooldown 5 --keep-output
 ```
 ## prepare
 
@@ -144,6 +266,9 @@ skiptodeck rewrite BUNDLE [options]
 | `--key-env VALUE` | SLIDERS_API_KEY | environment variable containing optional model API key |
 | `--layout VALUE` | slides-left | column/reading order: slides-left or slides-right; independent of the theme |
 | `--model VALUE` | — | model identifier at the configured endpoint |
+| `--out VALUE` | . | final document/image destination (default current directory) |
+| `--pdf[=BOOL]` | false | also create a native PDF reading document |
+| `--pdf-font VALUE` | — | optional TrueType font path for additional Unicode scripts |
 | `--template VALUE` | reader | alias for --theme; accepts an exported/custom Go HTML template path |
 | `--theme VALUE` | reader | built-in palette: reader, studio, paper, solarized-light, solarized-dark, monokai, ubuntu, github (or custom template file) |
 | `--with-images[=BOOL]` | true | send slide images to configured model; disable for text-only endpoints |
@@ -188,7 +313,10 @@ skiptodeck render BUNDLE [options]
 | `--html[=BOOL]` | true | also produce HTML alongside the Markdown |
 | `--json[=BOOL]` | false | print one machine-readable result to stdout |
 | `--layout VALUE` | slides-left | column/reading order: slides-left or slides-right; independent of the theme |
+| `--out VALUE` | . | final document/image destination (default current directory) |
 | `--output VALUE` | — | Markdown output path |
+| `--pdf[=BOOL]` | false | also create a native PDF reading document |
+| `--pdf-font VALUE` | — | optional TrueType font path for additional Unicode scripts |
 | `--rewrite VALUE` | — | rewrite JSON (render without it emits labeled source text) |
 | `--template VALUE` | reader | alias for --theme; accepts an exported/custom Go HTML template path |
 | `--theme VALUE` | reader | built-in palette: reader, studio, paper, solarized-light, solarized-dark, monokai, ubuntu, github (or custom template file) |
@@ -215,6 +343,8 @@ skiptodeck html FILE.md [options]
 | `--json[=BOOL]` | false | machine-readable result |
 | `--layout VALUE` | slides-left | column/reading order: slides-left or slides-right; independent of the theme |
 | `--output VALUE` | — | HTML output (defaults beside input Markdown) |
+| `--pdf[=BOOL]` | false | also render native PDF |
+| `--pdf-font VALUE` | — | TrueType font path for additional Unicode scripts |
 | `--template VALUE` | reader | alias for --theme; accepts an exported/custom Go HTML template path |
 | `--theme VALUE` | reader | built-in palette: reader, studio, paper, solarized-light, solarized-dark, monokai, ubuntu, github (or custom template file) |
 
@@ -306,7 +436,7 @@ skiptodeck install --bin-dir /path/to/bin
 ```
 ## install-skill
 
-Install the bundled video-to-slides assistant skill
+Install the bundled skiptodeck assistant skill
 
 Install this platform's binary with assistant instructions, references and editable templates. Respect CODEX_HOME, or use --dest for another assistant. Only managed SkipToDeck skill installations are replaced. Restart the assistant after installation.
 
@@ -316,13 +446,13 @@ skiptodeck install-skill [options]
 
 | Option | Default | Description |
 | --- | --- | --- |
-| `--dest VALUE` | CODEX_HOME/skills/video-to-slides | destination skill directory |
+| `--dest VALUE` | CODEX_HOME/skills/skiptodeck | destination skill directory |
 | `--json[=BOOL]` | false | machine-readable result |
 
 ### Examples
 ```sh
 skiptodeck install-skill
-skiptodeck install-skill --dest /path/to/skills/video-to-slides
+skiptodeck install-skill --dest /path/to/skills/skiptodeck
 ```
 ## clean-cache
 

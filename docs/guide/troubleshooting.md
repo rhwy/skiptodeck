@@ -53,3 +53,11 @@ Restart the assistant. Check `CODEX_HOME` and the actual skills directory. The b
 | `130` | Interrupted/cancelled operation |
 
 Use `--json` when integrating with an assistant or script. Machine stdout contains one JSON object with `command`, `status`, result paths and any error/stage information. Progress and diagnostics remain on stderr. Explicit `--color always` never adds ANSI escapes to JSON stdout. `NO_COLOR=1` or `--color never` makes human output plain too.
+
+## Temporary output and review
+
+Default `run` cleans system-temp intermediates while retaining final Markdown, HTML, images and requested PDF in the destination/current directory. Use `--keep-output` before acquisition if evidence or media must remain for review/reuse. Agent workflows always keep it through review, then use `clean-output` on the exact managed bundle once accepted/discarded. A failed managed acquisition can also be explicitly cleaned; an unmanaged path is refused. `extract` and partial `--only` modes require retention.
+
+## PDF fonts and images
+
+PDF rendering needs no browser, Python or external PDF tool. The embedded font covers common Latin, Greek and Cyrillic text; use `--pdf-font PATH.ttf` for other scripts. Unsupported glyphs are reported. PDF accepts local images and reports inaccessible remote images rather than downloading them implicitly. A very large section heading or a section with too many stacked images should be split into smaller Markdown sections.

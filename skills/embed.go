@@ -3,5 +3,5 @@ package skills
 
 import "embed"
 
-//go:embed video-to-slides
+//go:embed skiptodeck
 var Files embed.FS

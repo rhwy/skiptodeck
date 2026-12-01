@@ -62,6 +62,9 @@ func revision(root string, m *Manifest, c PrepConfig) (string, error) {
 		parts = append(parts, s.ID, a)
 	}
 	parts = append(parts, c, m.SourceID, m.DurationMS)
+	if m.Settings.Skip > 0 {
+		parts = append(parts, "skip-v1", m.Settings.Skip)
+	}
 	return key(parts), nil
 }
 func Prepare(root string, c PrepConfig) error {
@@ -90,6 +93,18 @@ func Prepare(root string, c PrepConfig) error {
 	}
 	if len(tr.Segments) == 0 {
 		return fmt.Errorf("empty transcript")
+	}
+	if m.Settings.Skip > 0 {
+		eligible := []Segment{}
+		for _, s := range tr.Segments {
+			if s.StartMS >= int64(m.Settings.Skip*1000) {
+				eligible = append(eligible, s)
+			}
+		}
+		tr.Segments = eligible
+		if len(tr.Segments) == 0 {
+			return fmt.Errorf("no transcript cues remain after --skip")
+		}
 	}
 	var slides []Slide
 	if e = readJSON(filepath.Join(root, "slides.json"), &slides); e != nil && !os.IsNotExist(e) {

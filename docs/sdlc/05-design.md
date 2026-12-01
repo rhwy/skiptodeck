@@ -39,3 +39,11 @@ A shared argument parser separates flags/values from the one positional source, 
 Themes are data plus palette CSS around shared `base.html` and `common.css`. Visual/copy partials render in chosen order; no CSS-only reordering hides a different accessibility reading order. Both orders collapse to one column on mobile. User-exported templates receive `.Layout`; no compiled extension is required to customize a starter. Standalone timestamp labels move into row metadata without duplication in the prose.
 
 The guide has eight Markdown source pages, including generated full flag reference, and a responsive HTML documentation shell with active navigation, heading TOC, source download and code/table styles. Internal relative `.md` links become `.html` links while preserving fragments. Raw Markdown HTML is disabled. Browser and behavioral checks verify help/color/JSON, sixteen theme/layout combinations, edited export reuse and complete documentation link/anchor integrity.
+
+## U09 delivery, skip and collections
+
+`delivery.Workspace` distinguishes temporary and retained roots; deferred close removes only owned temporary work. Export rewrites image links into a sibling final image directory, strips local private source directories and writes a managed receipt for retained runs. Explicit cleanup verifies final paths before removal. Acquisition-only commands require retention.
+
+Detection seeks to skip before decoding and adds the skip offset back to sampled times; preparation excludes pre-skip primary cues while retaining raw source evidence. Cache/rewrite digests prevent stale reuse. Native PDF uses measured, space-sensitive line wrapping, two columns, repeated slide images on continuation pages, local image embedding, atomic output and configurable TrueType fonts. Collection enumeration is independent of conversion; batch runs each item sequentially, records failures and emits linked Markdown/HTML indexes. CLI stdout stays one JSON result in machine mode.
+
+The site selector uses client hints when available, never infers Apple CPU from MacIntel, and preserves manual choice. Icon geometry is asserted from SVG coordinates. All user-facing workflows and the generated reference reflect these contracts.

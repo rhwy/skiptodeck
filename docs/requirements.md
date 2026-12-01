@@ -197,7 +197,7 @@ Names and flags below describe the intended user experience; they are not implem
 
 ```sh
 # Part 1: acquire reusable evidence
-sliders extract "https://www.youtube.com/watch?v=JNexz3Tbiu8" --out ./output
+sliders extract "ARCHIVED_VIDEO_URL" --out ./output
 sliders extract ./talk.mp4 --transcript-source file --transcript-file ./captions.vtt --out ./output
 sliders extract URL --only slides --include '25%,0%-100%,100%'
 sliders extract URL --only transcript --transcript-source asr
@@ -276,3 +276,7 @@ Resolve the packaging and direct-LLM choices from section 1 before committing to
 ## 12. Evidence and references
 
 [Reference analysis](reference-analysis.md) records the source snapshot, sample observations, known limitations, and the implementation details that motivated these requirements. The proposed product behavior above belongs to Sliders; matching every upstream default is not a requirement.
+
+## U09 accepted implementation extension
+
+The current executable contract is [RC17–RC22](sdlc/03-local-contract.md): `skiptodeck` skill/tool identity; absolute `--skip`; final artifacts in the current/selected directory with temporary acquisition by default and explicit retained agent review; native PDF; folder/public-playlist batch reading indexes; precise icon, honest platform detection and revised site/docs. Default temporary cleanup supersedes the earlier implicit retention requirement; `--keep-output` restores resumable evidence retention. The user authorizes push/Pages setup/online verification. These functional changes do not assert the proposed recognition-quality benchmarks above have been met.

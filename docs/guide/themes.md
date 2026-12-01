@@ -116,7 +116,7 @@ Use one H1, an optional introduction, and one H2 section per occurrence:
 
 ![Slide 001](../slides/slide-001.jpg)
 
-*[00:20](https://www.youtube.com/watch?v=VIDEO_ID&t=20)*
+*[00:20](https://youtu.be/8heRXDyKc78?si=YW6ykGXXZE2cM8on&t=20)*
 
 The corresponding speech or source-grounded summary goes here.
 ```
@@ -124,3 +124,26 @@ The corresponding speech or source-grounded summary goes here.
 H3 subsections stay in their parent row unless the heading contains a timestamp. Image-led Markdown without H2 headings also works. Preserve chronological occurrences, even when an image repeats. A speech-only section is supported when no slide applies.
 
 Local raster images embed by default, up to 32 MiB each. Remote HTTP(S) images stay remote and are never downloaded implicitly. `--embed-images=false` rebases local paths relative to the HTML output; keep those files beside the shared result. Markdown keeps its own relative image references, so share the bundle when sending Markdown.
+
+## Ask your agent
+
+Copy the following plain-text instructions into your assistant. Replace the bracketed style or colors with your preference. This uses the same editable template contract as a theme you create by hand.
+
+```text
+Create a custom HTML theme for SkipToDeck using the template instructions at
+https://rhwy.github.io/skiptodeck/docs/themes.html.
+
+Start from an exported template (`skiptodeck themes --export my-themes`).
+Use the style of [KNOWN THEME], or this palette: [BACKGROUND, TEXT, ACCENT COLORS].
+Keep the slide/timestamp/text correspondence, embedded local images, mobile and
+print styles, and both `.Layout` values: slides-left and slides-right.
+
+Render an existing timestamped Markdown file with the new template and check
+both column orders. Return the editable template, the Markdown source and a
+rendered HTML preview. Explain how I can use the template with `--template PATH`.
+Do not change extraction or transcript contents just to change presentation.
+```
+
+## Native PDF presentation
+
+`skiptodeck pdf notes.md --theme github --layout slides-right` writes a native PDF and companion HTML while preserving the Markdown. `run --pdf` does the same for a video. PDF uses the palette and column order, local slide images, an embedded Unicode TrueType font and paginated text. It does not print arbitrary custom HTML/CSS through a browser. Remote images must be saved locally first. For additional Unicode scripts, provide an appropriate `--pdf-font PATH.ttf`; missing glyphs are reported rather than silently omitted.

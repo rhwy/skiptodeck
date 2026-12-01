@@ -1,0 +1,38 @@
+{
+  "artifact_id": "EV-DELIVERY-001",
+  "date": "2026-12-01",
+  "version": "0.4.0",
+  "scope": "U09 / R23-R28 / RC17-RC22",
+  "environment": "macOS arm64; Go 1.26.1; CGO_ENABLED=0",
+  "checks": {
+    "scripts/test.sh": "passed: Go unit/integration tests, vet, reference drift, shell syntax, host binary",
+    "scripts/build-release.sh": "passed: six targets, twelve archives; manifest bytes and SHA-256 verified",
+    "scripts/test-install.sh": "passed: isolated install/update, PATH idempotence, managed legacy skill migration, checksum/unmanaged refusal",
+    "reproducibility": "host CLI and skill archives reproduced byte-for-byte with the same compiler/source",
+    "skill_validation": "passed; canonical name skiptodeck; implicit invocation enabled",
+    "scripts/build-site.sh": "passed: complete guide, sixteen theme/layout examples and twelve downloads",
+    "browser": "desktop 1440px and mobile 390px visually inspected; no horizontal overflow; agent prompt anchor and native download links checked",
+    "platform_detection": "Apple Silicon and Windows client hints, Linux arm64 token, unknown Mac CPU and mobile fallback checked; manual choice retained",
+    "url_cleanup": "tracked/current text audit permits only approved video ID 8heRXDyKc78; old generated test folders removed"
+  },
+  "approved_live_example": {
+    "source": "https://youtu.be/8heRXDyKc78?si=YW6ykGXXZE2cM8on",
+    "focus": "top-left",
+    "skip_seconds": 20,
+    "slides": 34,
+    "first_slide_start_ms": 20000,
+    "source_duration_ms": 2673280,
+    "raw_caption_segments": 1265,
+    "outputs": ["Markdown", "source Markdown", "HTML", "images", "PDF"],
+    "pdf_pages": 32,
+    "pdf_bytes": 5838666,
+    "pdf_validation": "Poppler text extraction and raster visual review; maximum word xMax 558.691pt within 559.28pt right margin; no JavaScript"
+  },
+  "hosted": {"status": "pending_push_and_observation"},
+  "limits": [
+    "Live extraction smoke is not an annotated slide/transcript quality benchmark",
+    "Playlist enumeration order/deduplication has deterministic fixtures; no new live playlist smoke",
+    "PDF honors native layout/palette/order, not arbitrary browser CSS; additional scripts may need --pdf-font",
+    "macOS binaries remain unsigned/not notarized; clean-machine and broad recognition benchmarks remain open"
+  ]
+}

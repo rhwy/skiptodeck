@@ -8,13 +8,13 @@ The acquisition and presentation stages are separate. A bundle preserves enough 
 skiptodeck run 'YOUTUBE_URL' --out output --focus top-right
 ```
 
-`run` acquires requested material, prepares alignment, and emits Markdown plus HTML when `--only all` (the default) completes. Without an existing validated edit or explicitly configured model endpoint, it uses labeled source speech. It never needs an AI account for this basic output.
+`run` acquires requested material in an owned system-temp workspace, prepares alignment, and writes final Markdown/HTML/images into the current directory. The source transcript is a separate `.transcript.md`; `--pdf` adds native PDF. `--out DIR` selects the final destination. Without `--keep-output`, temporary media and other intermediates are removed even after an error/cancellation. Without an existing validated edit or explicitly configured model endpoint, it uses labeled source speech. It never needs an AI account for this basic output.
 
-Use `extract` for acquisition alone:
+Use `extract --keep-output` for acquisition alone. Partial `--only slides|transcript` modes also require explicit retention so useful raw output is not silently discarded:
 
 ```sh
-skiptodeck extract 'YOUTUBE_URL' --only slides
-skiptodeck extract 'YOUTUBE_URL' --only transcript --language en
+skiptodeck extract 'YOUTUBE_URL' --only slides --keep-output
+skiptodeck extract 'YOUTUBE_URL' --only transcript --language en --keep-output
 skiptodeck prepare output/VIDEO_ID
 skiptodeck render output/VIDEO_ID --theme github
 ```
@@ -58,15 +58,28 @@ skiptodeck run talk.mp4 --transcript-source asr --whisper /path/whisper-cli --mo
 
 Imported SRT/VTT timestamps can be shifted with `--offset-ms`; positive values move cues later. Keep the media's time origin in mind when importing captions for an edited clip. Legacy image/TSV output can be imported with `--slides-from DIR`.
 
+## Skip a conference intro
+
+```sh
+skiptodeck run 'https://youtu.be/8heRXDyKc78?si=YW6ykGXXZE2cM8on' --focus top-left --skip 20 --pdf
+```
+
+`--skip 20` starts frame detection at original time `00:20`. It also omits earlier cues from the delivered notes/assistant units. It never rebases later frames or speech to zero. A cue starting before the boundary is omitted as a whole; raw caption/segment evidence remains intact in a retained bundle. The skip must be nonnegative and inside the video; fractional seconds are accepted. It does not apply to pre-extracted `--slides-from` imports.
+
 ## How timing works
 
-Slides are chronological occurrences, including returns to an earlier image. Detection times are sampled estimates. The first occurrence starts at zero; a saved image's capture time can differ from its interval start. Full frame images and occurrence IDs are preserved separately.
+
+Slides are chronological occurrences, including returns to an earlier image. Detection times are sampled estimates. The first occurrence starts at zero, or at the selected skip time; a saved image's capture time can differ from its interval start. Full frame images and occurrence IDs are preserved separately.
 
 Each transcript cue belongs once to the interval with the largest overlap, with earlier intervals winning ties. A cue crossing a slide transition is not duplicated. Neighbor context helps an assistant understand continuity but is not primary coverage. Speech outside slide intervals remains in explicit speech-only sections.
 
 The basic transcript groups complete cues into readable paragraphs at a span/word/gap boundary. A paragraph's timestamp is its first cue's time; finer cue timing remains in JSON. Formatting does not correct ASR errors or invent missing speech.
 
-## Understand the bundle
+## Final files and retained evidence
+
+Default final filenames include a readable title and source ID: `.md`, `.transcript.md`, `.html`, an `.images/` folder, and optional `.pdf`. These remain after cleanup. For an agent or detailed inspection, pass `--keep-output`; the command then also returns a `bundle` under `DESTINATION/output/VIDEO_ID`. The following paths are inside that retained bundle.
+
+### Bundle contents
 
 | Path | Purpose |
 | --- | --- |
@@ -78,7 +91,7 @@ The basic transcript groups complete cues into readable paragraphs at a span/wor
 | `assistant/index.json`, `assistant/units/` | Bounded primary speech and neighbor context |
 | `derived/transcript.md` | Preserved basic source transcript with images/times |
 | `derived/notes.md`, `derived/notes.html` | Current source or validated edited reading result |
-| `derived/summary.md`, `derived/summary.html` | Optional assistant-authored summary |
+| Final destination: `summary.md`, `summary.html` | Optional assistant-authored summary, separate from the bundle |
 | `cache/` | Reusable media and decoded frames |
 
 ## Reuse, refresh and clean
@@ -90,4 +103,8 @@ skiptodeck render output/VIDEO_ID --theme ubuntu --layout slides-right
 skiptodeck clean-cache output/VIDEO_ID
 ```
 
-Cleaning removes cache only, keeping final artifacts. Share the whole bundle for Markdown's relative images. Default HTML embeds local raster images, making that HTML portable as one file. See [troubleshooting](troubleshooting.md) for partial results and warnings.
+The old `clean-cache` command removes only cached media. After review is complete, `skiptodeck clean-output output/VIDEO_ID` removes the entire managed intermediate bundle after verifying exported final documents still exist outside it. Unknown directories are refused; source video files are never deleted. Share exported Markdown with its sibling `.images/` directory. Default HTML embeds local raster images, making that HTML portable as one file. See [troubleshooting](troubleshooting.md) for partial results and warnings.
+
+## Convert folders and playlists
+
+Use `skiptodeck sources SOURCE --json` to enumerate a recursive local folder or public playlist without downloading media. Use `skiptodeck batch SOURCE --pdf --focus top-left --skip 20` to convert sequentially and create `index.md`/`index.html` linking successful documents. Add `--keep-output` for agent review. JSON contains per-video successes/failures; successful final files survive failures in another video. Supported local extensions are mp4, mkv, webm, mov, m4v, avi, mpeg and mpg. Hidden and generated `output/` folders and symlink directories are skipped. Playlist access depends on upstream availability; private/deleted entries are not invented.

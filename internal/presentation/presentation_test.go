@@ -21,7 +21,7 @@ func fixture(t *testing.T) (string, string) {
 		t.Fatal(err)
 	}
 	input := filepath.Join(dir, "notes.md")
-	source := "# The talk\n\n> AI summary.\n\n## First — 00:12\n\n![One](a%20slide.png)\n\n*[00:12](https://www.youtube.com/watch?v=test&t=12)*\n\nFirst **claim**.\n\n### Detail\n\n- Some evidence\n\n## Second\n\n![Two](a%20slide.png)\n\n[01:23](https://www.youtube.com/watch?v=test&t=83)\n\nSecond claim.\n\n## Speech at 02:00\n\nNo slide here.\n\n<script>alert(1)</script>\n\n[bad](javascript:alert(1))\n"
+	source := "# The talk\n\n> AI summary.\n\n## First — 00:12\n\n![One](a%20slide.png)\n\n*[00:12](https://www.youtube.com/watch?v=8heRXDyKc78&t=12)*\n\nFirst **claim**.\n\n### Detail\n\n- Some evidence\n\n## Second\n\n![Two](a%20slide.png)\n\n[01:23](https://www.youtube.com/watch?v=8heRXDyKc78&t=83)\n\nSecond claim.\n\n## Speech at 02:00\n\nNo slide here.\n\n<script>alert(1)</script>\n\n[bad](javascript:alert(1))\n"
 	if err := os.WriteFile(input, []byte(source), 0644); err != nil {
 		t.Fatal(err)
 	}
@@ -141,7 +141,7 @@ func TestAllThemeLayoutsAndExportedStarters(t *testing.T) {
 				if visual < 0 || copy < 0 || (layout == "slides-right" && copy > visual) || (layout == "slides-left" && visual > copy) {
 					t.Fatal("wrong DOM order")
 				}
-				for _, want := range []string{"First <strong>claim</strong>", "Second claim", "data:image/png;base64,", `href="https://www.youtube.com/watch?v=test&amp;t=12"`} {
+				for _, want := range []string{"First <strong>claim</strong>", "Second claim", "data:image/png;base64,", `href="https://www.youtube.com/watch?v=8heRXDyKc78&amp;t=12"`} {
 					if !strings.Contains(s, want) {
 						t.Fatalf("missing %s", want)
 					}

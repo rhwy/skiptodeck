@@ -37,3 +37,17 @@ Verification must distinguish cross-built executable formats from native OS exec
 **RC15 / R21:** publish a full Markdown guide and a static formatted version with navigation, heading anchors, code blocks, source downloads and valid internal links. Generate the committed command reference from the actual flag/help definitions with no personal environment defaults; a check detects stale reference content. The site links to documentation and explains custom theme creation end to end.
 
 **RC16 / R22:** retain three existing theme names and add Solarized Light/Dark, Monokai, Ubuntu and GitHub inspired palettes. Each of eight built-ins supports `slides-left` and `slides-right` independently of color. Reversed layout changes both DOM and visual reading order, including mobile/print. Exported self-contained starters preserve layout support and can be edited without recompilation. Markdown, occurrence order, image/text association and source timestamps remain invariant. See [CHG-005](changes/CHG-005.md).
+
+## U09 deliverable-first contract — 0.4.0
+
+**RC17 / R23:** tool and installed skill share `skiptodeck`; descriptions and implicit-invocation metadata cover video-to-slides/PDF/folder/playlist requests. Package and installer paths agree, with managed legacy-name migration.
+
+**RC18 / R24:** `--skip SECONDS` starts frame detection at that absolute source time and excludes earlier primary cues from final prose. Raw cues remain intact; cache/rewrite identities include skip, timestamps never restart at zero. Skip must be finite, nonnegative, within duration and incompatible with imported slides. This qualifies RC02's original first-frame-at-zero rule.
+
+**RC19 / R25:** ordinary complete runs acquire in an owned system-temp workspace and remove it on every exit. Final Markdown, source Markdown, HTML and images go to the requested/current directory, with optional PDF. `--keep-output` retains the managed bundle under destination/output; partial acquisition requires retention. `clean-output` refuses unmanaged roots or missing exported documents and never removes exported finals/source media. Agents retain through review, offer adjustments and clean once accepted/discarded unless explicitly asked to retain. This supersedes RC06's implicit retention default, while retained runs preserve its resumable evidence behavior.
+
+**RC20 / R26:** `pdf FILE.md` and `--pdf` produce native Go PDF, alongside Markdown/HTML, with local raster images, embedded font, source links, page bounds and pagination. Named palette/column order are honored; arbitrary browser CSS is not promised. Missing glyphs produce a diagnostic and an explicit font option.
+
+**RC21 / R27:** native folder/public-playlist enumeration and batch conversion preserve order/per-video errors, produce a local Markdown/HTML reading index and do not imply public hosting. Agent instructions support source-grounded summaries of collections.
+
+**RC22 / R28:** precise equal-square icon with 20% offset and centered solid play triangle; editable platform detection with explicit unknown-CPU fallback; corrected founder note, inspiration credit, agent theme prompt, minimalist site and a single approved real video example using top-left/skip 20. Push/Pages setup/online verification are authorized, superseding RC13's earlier no-push limit. See [CHG-006](changes/CHG-006.md).
