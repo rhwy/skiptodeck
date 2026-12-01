@@ -2,7 +2,7 @@
 
 ## Metadata
 
-artifact_id: SPRINT-001; process_id: 7–10, feedback from 11/13; owner: agent implementation/evidence, requester sprint acceptance; status: locally verified; remote transition pending; version: 0.3.0, 1 December 2026. Sources: U08, [CHG-005](changes/CHG-005.md), RC14–RC16; consumers: sprint handoff, remote integration and operation.
+artifact_id: SPRINT-001; process_id: 7–10, feedback from 11/13; owner: agent implementation/evidence, requester sprint acceptance; status: locally verified; push awaiting GitHub workflow authorization; version: 0.3.0, 1 December 2026. Sources: U08, [CHG-005](changes/CHG-005.md), RC14–RC16; consumers: sprint handoff, remote integration and operation.
 
 <!-- Record execution evidence literally. U08 authorizes refinement and push, not a fictional hosted success or general recognition-quality acceptance. Preserve Markdown sources and the no-Python delivery constraint. -->
 
@@ -47,3 +47,7 @@ See [machine-readable verification](../evidence/refinement/verification.json). B
 ### Remote transition
 
 The specified origin is reachable and the GitHub repository was observed public/empty. The environment-provided GitHub token is invalid; the authenticated local keyring account can access the repository over HTTPS when that environment override is removed. SSH authentication was unavailable. The final push result and any hosted run are recorded after the attempt; credentials are never written into source or remote URLs.
+
+### Observed push outcome
+
+Commit `77fb70d` contains the completed refinement. `git push -u origin main` reached GitHub but was rejected because the authenticated OAuth App lacks `workflow` scope for `.github/workflows/build.yml`. No remote branch or workflow run was created; the runs API returned an empty list. The user has been asked to refresh the GitHub CLI login with `workflow` scope, after which the already-authorized push can resume. Do not remove workflow files or describe this as a successful publication. Host CLI/skill reproducibility and isolated installation checks also passed for the final 0.3.0 build.

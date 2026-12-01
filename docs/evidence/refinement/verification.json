@@ -30,7 +30,8 @@
     "examples_http": "16/16 HTTP 200",
     "distribution_archives": "12/12 checksum/size verified",
     "isolated_install": "CLI + skill installation/upgrades/PATH/checksum rejection pass",
-    "workflow_lint": "actionlint v1.7.7 pass"
+    "workflow_lint": "actionlint v1.7.7 pass",
+    "host_reproducibility": "0.3.0 CLI + skill repeated build byte-identical"
   },
   "assets": [
     {
@@ -131,10 +132,12 @@
     }
   ],
   "remote": "https://github.com/rhwy/skiptodeck.git",
-  "remote_transition": "pending push",
+  "remote_transition": "push rejected by GitHub: OAuth login lacks workflow scope",
   "not_inferred": [
     "General recognition-quality acceptance",
     "Native foreign OS execution from cross-compilation",
     "Hosted success from workflow lint"
-  ]
+  ],
+  "push_attempt_commit": "77fb70d",
+  "hosted_runs_observed": 0
 }
