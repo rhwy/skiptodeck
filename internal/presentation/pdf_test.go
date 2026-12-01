@@ -22,14 +22,14 @@ func TestNativePDFUnicodePaginationAndSource(t *testing.T) {
 		t.Fatal("bad PDF", e)
 	}
 	if _, e = exec.LookPath("pdftotext"); e == nil {
-		cmd := exec.Command("pdftotext", out, "-")
+		cmd := exec.Command("pdftotext", "-enc", "UTF-8", out, "-")
 		text, e := cmd.Output()
 		if e != nil {
 			t.Fatal(e)
 		}
 		for _, want := range []string{"First", "Second", "Café", "résumé", "substantive", "explanation"} {
 			if !strings.Contains(string(text), want) {
-				t.Fatalf("PDF lost %s", want)
+				t.Fatalf("PDF lost %s; extracted prefix: %.160q", want, text)
 			}
 		}
 	}

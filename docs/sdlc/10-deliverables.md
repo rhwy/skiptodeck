@@ -21,3 +21,7 @@ Final build/install/browser and hosted results are appended after execution. See
 ### Local final checks
 
 `./scripts/test.sh`, six-target release build, twelve-archive checksum/size audit, isolated native install/update/legacy-name migration and host CLI/skill reproducibility pass. The unified skill validates. Site generation produces sixteen examples and the complete guide. Browser checks at 1440px and 390px confirm the new layout, no page overflow, theme-authoring prompt and both archive links. Platform cases include client-hint macOS/Windows, Linux arm64, unknown Mac CPU, mobile and persisted manual choice. The final approved PDF has 32 A4 pages; all extracted words stay within the right margin (maximum xMax 558.691pt against 559.28pt). Source wording is deliberately unedited in the basic result.
+
+### First hosted run and portability corrections
+
+The first push (`db862b7`) succeeded and Pages was configured with `build_type=workflow`. Run [46716174662](https://github.com/rhwy/skiptodeck/actions/runs/46716174662) passed Linux/macOS native verification/installation. Windows ran the new extraction/delivery/PDF code but exposed two test assumptions: relative paths cannot cross checkout/temp drive letters, and the runner's PDF text extractor needs an explicit UTF-8 output encoding. The relative-path fixture now runs from its bundle parent and PDF verification requests UTF-8. These checks are retained rather than skipped. Deployment was correctly withheld after the failed job; rerun evidence follows.

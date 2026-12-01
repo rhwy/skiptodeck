@@ -94,6 +94,9 @@ func TestPreparedUnitTamperingIsRejected(t *testing.T) {
 }
 func TestRenderRelativeBundle(t *testing.T) {
 	root := fixture(t)
+	// Windows runners can check out on D: while their system temp is on C:.
+	// Exercise a relative bundle from its parent, where a relative path exists.
+	t.Chdir(filepath.Dir(root))
 	cwd, e := os.Getwd()
 	if e != nil {
 		t.Fatal(e)
