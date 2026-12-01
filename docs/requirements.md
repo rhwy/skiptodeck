@@ -78,6 +78,7 @@ No playlist or batch expansion is implicit. An extractor must not remove intros,
 | S02 | Must | Compare sampled frames against the last accepted representative frame using a documented similarity method. Record its name, version, settings, and diagnostic score. |
 | S03 | Must | Expose sampling interval, similarity threshold, and cooldown. Validate values and document that sampling and cooldown can miss brief slides. |
 | S04 | Must | Support repeatable include or exclude rectangles in pixels or percentages for comparison. Validate bounds and reject an empty comparison region. Keep saved-image cropping separate from comparison regions. |
+| S10 | Must | Provide `--focus top-left\|top-right\|bottom-left\|bottom-right` as a convenient quadrant comparison option. Preserve full-frame saved images, record the choice and invalidate cached selection when it changes. Reject combination with explicit include/exclude regions. |
 | S05 | Must | Distinguish each occurrence of a slide from its image identity. Returning to an earlier slide creates a new occurrence and time interval, even if its image is reused. |
 | S06 | Must | Store each occurrence's interval start, interval end, and screenshot capture time separately. A delayed stable screenshot must not silently shift the speech alignment interval. |
 | S07 | Must | Export slides.json as the authoritative timeline and slides.tsv as a human-readable diagnostic view. Preserve millisecond values in JSON. |

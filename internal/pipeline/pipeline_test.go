@@ -3,8 +3,11 @@ package pipeline
 import (
 	"context"
 	"encoding/json"
+	"fmt"
 	"image"
 	"image/color"
+	"image/jpeg"
+	"image/png"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -281,5 +284,132 @@ func TestLocalVideoWorkflowAndReuse(t *testing.T) {
 	_, m, e = Extract(context.Background(), video, cfg)
 	if e != nil || m.Stages["slides"] != "reused" || m.Stages["transcript"] != "reused" {
 		t.Fatalf("reuse %+v %v", m.Stages, e)
+	}
+	fullFrameKey := m.StageKeys["slides"]
+	cfg.Focus = "top-right"
+	_, m, e = Extract(context.Background(), video, cfg)
+	if e != nil || m.Stages["slides"] != "complete" || m.Stages["transcript"] != "reused" || m.StageKeys["slides"] == fullFrameKey {
+		t.Fatalf("changing focus must recompute slides while reusing transcript: %+v %v", m.Stages, e)
+	}
+	persisted, e := Load(root)
+	if e != nil || persisted.Settings.Focus != "top-right" {
+		t.Fatalf("focus not persisted: %+v %v", persisted, e)
+	}
+	_, m, e = Extract(context.Background(), video, cfg)
+	if e != nil || m.Stages["slides"] != "reused" {
+		t.Fatalf("focused stage was not reused: %+v %v", m.Stages, e)
+	}
+}
+
+func TestFocusQuadrantsIgnoreOutsideChangesAndDetectInsideChanges(t *testing.T) {
+	for _, corner := range []string{"top-left", "top-right", "bottom-left", "bottom-right"} {
+		t.Run(corner, func(t *testing.T) {
+			base := image.NewGray(image.Rect(0, 0, 480, 280))
+			outside, inside := image.NewGray(base.Bounds()), image.NewGray(base.Bounds())
+			for y := 0; y < 280; y++ {
+				for x := 0; x < 480; x++ {
+					inCorner := (x >= 240) == strings.HasSuffix(corner, "right") && (y >= 140) == strings.HasPrefix(corner, "bottom")
+					base.SetGray(x, y, color.Gray{Y: 120})
+					outsideValue, insideValue := uint8(0), uint8(120)
+					if inCorner {
+						outsideValue, insideValue = 120, 0
+					}
+					outside.SetGray(x, y, color.Gray{Y: outsideValue})
+					inside.SetGray(x, y, color.Gray{Y: insideValue})
+				}
+			}
+			cfg := Config{Focus: corner}
+			a, mask, err := comparison(base, cfg)
+			if err != nil {
+				t.Fatal(err)
+			}
+			b, _, err := comparison(outside, cfg)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if score := SSIM(a, b, mask); score < .99999 {
+				t.Fatalf("outside change affected focus: %f", score)
+			}
+			b, _, err = comparison(inside, cfg)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if score := SSIM(a, b, mask); score >= .85 {
+				t.Fatalf("inside change was missed: %f", score)
+			}
+			selected := 0
+			for _, used := range mask {
+				if used {
+					selected++
+				}
+			}
+			if selected != len(mask)/4 {
+				t.Fatalf("mask is not exactly one quadrant: %d of %d", selected, len(mask))
+			}
+		})
+	}
+}
+
+func TestFocusDetectSkipsSpeakerOnlyFrameAndSavesFullImages(t *testing.T) {
+	if _, err := exec.LookPath("ffmpeg"); err != nil {
+		t.Skip("FFmpeg unavailable")
+	}
+	dir := t.TempDir()
+	for frame := 0; frame < 3; frame++ {
+		img := image.NewGray(image.Rect(0, 0, 480, 280))
+		for y := 0; y < 280; y++ {
+			for x := 0; x < 480; x++ {
+				v := uint8(120)
+				if frame >= 1 && x < 240 && y >= 140 {
+					v = 0
+				}
+				if frame >= 2 && x >= 240 && y < 140 {
+					v = 0
+				}
+				img.SetGray(x, y, color.Gray{Y: v})
+			}
+		}
+		f, err := os.Create(filepath.Join(dir, fmt.Sprintf("frame_%02d.png", frame)))
+		if err != nil {
+			t.Fatal(err)
+		}
+		err = png.Encode(f, img)
+		f.Close()
+		if err != nil {
+			t.Fatal(err)
+		}
+	}
+	video := filepath.Join(dir, "talk.mp4")
+	cmd := exec.Command("ffmpeg", "-v", "error", "-framerate", "1", "-i", filepath.Join(dir, "frame_%02d.png"), "-c:v", "libx264", "-pix_fmt", "yuv420p", video)
+	if b, err := cmd.CombinedOutput(); err != nil {
+		t.Fatalf("%s %v", b, err)
+	}
+	cfg := Config{FFmpeg: "ffmpeg", Sample: 1, Similarity: .85}
+	full, err := Detect(context.Background(), video, dir, 3000, cfg)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(full) != 3 {
+		t.Fatalf("full frame should detect both changes: %+v", full)
+	}
+	cfg.Focus = "top-right"
+	focused, err := Detect(context.Background(), video, dir, 3000, cfg)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(focused) != 2 || focused[1].StartMS != 2000 {
+		t.Fatalf("focus should only detect the slide change: %+v", focused)
+	}
+	f, err := os.Open(filepath.Join(dir, focused[1].Image))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer f.Close()
+	imageInfo, err := jpeg.DecodeConfig(f)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if imageInfo.Width != 480 || imageInfo.Height != 280 {
+		t.Fatalf("saved image was cropped: %+v", imageInfo)
 	}
 }

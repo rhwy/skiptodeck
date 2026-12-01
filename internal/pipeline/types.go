@@ -2,7 +2,7 @@ package pipeline
 
 import "time"
 
-const Version = "0.1.0"
+const Version = "0.1.1"
 const Schema = 1
 
 type Config struct {
@@ -18,6 +18,7 @@ type Config struct {
 	Sample           float64       `json:"sample_seconds"`
 	Cooldown         float64       `json:"cooldown_seconds"`
 	Similarity       float64       `json:"similarity"`
+	Focus            string        `json:"focus,omitempty"`
 	Include          []string      `json:"include,omitempty"`
 	Exclude          []string      `json:"exclude,omitempty"`
 	SlidesFrom       string        `json:"slides_from,omitempty"`

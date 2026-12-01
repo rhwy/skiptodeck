@@ -78,6 +78,7 @@ func run(ctx context.Context, args []string) int {
 		fs.Float64Var(&cfg.Sample, "sample-interval", 1, "frame sample interval seconds")
 		fs.Float64Var(&cfg.Cooldown, "cooldown", 10, "minimum seconds between accepted frames; 0 disables")
 		fs.Float64Var(&cfg.Similarity, "similarity", 0.85, "local grayscale SSIM acceptance threshold")
+		fs.StringVar(&cfg.Focus, "focus", "", "compare one quarter: top-left, top-right, bottom-left, bottom-right; saves full frames; cannot combine with include/exclude")
 		fs.Var(&inc, "include", "comparison rectangle x1,y1-x2,y2, pixels or percentages; repeatable")
 		fs.Var(&exc, "exclude", "ignore rectangle; repeatable")
 		fs.StringVar(&cfg.SlidesFrom, "slides-from", "", "legacy directory containing slides.tsv and numbered JPEGs")

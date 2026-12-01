@@ -1,0 +1,16 @@
+{
+  "version": "0.1.1",
+  "focus": "top-right",
+  "comparison": "upper-right quarter; full-frame images retained",
+  "source_id": "JNexz3Tbiu8",
+  "slides": 20,
+  "stages": {
+    "metadata": "complete",
+    "prepare": "complete",
+    "render": "complete",
+    "rewrite": "stale",
+    "slides": "complete",
+    "transcript": "reused"
+  },
+  "evidence_scope": "observed sample count, not annotated accuracy"
+}

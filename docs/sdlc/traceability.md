@@ -14,3 +14,5 @@ This matrix links [DISC-001](../discovery.md) goals and constraints to existing 
 | U04 → N04 | Lifecycle register, agent instructions, change propagation | Git initialization; [CHG-001](changes/CHG-001.md) | Define/Prove/Build/Deliver gate evidence as work advances |
 
 U05 → NEED01–NEED04 → RC01–RC07 → ARCH-001/DESIGN-001 → BUILD-001 B01–B04 → V01–V08 now traces the local implementation and verification. See [the build record](07-10-local-build.md). Unsupported broad reliability, semantic quality, portability and single-executable claims remain explicitly open in SA-001; user acceptance is pending.
+
+U06 → S10/RC02 → DESIGN-001 quadrant masks → CLI/config/comparison/cache changes → focus behavior and cache tests plus [sample evidence](../evidence/focus.json). See [CHG-003](changes/CHG-003.md) for impact and the remaining focused-detector accuracy limitation.

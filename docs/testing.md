@@ -56,6 +56,9 @@ Use `--with-images=false` for a text-only server; the assistant skill remains th
 ## Useful variations
 
 ```sh
+# Focus slide-change detection on the upper-right quarter of the frame.
+./scripts/run-youtube.sh "YOUTUBE_URL" --focus top-right
+
 # Only compare the part of the frame containing the slides.
 ./scripts/run-youtube.sh "YOUTUBE_URL" --include '25%,0%-100%,100%'
 
@@ -78,6 +81,10 @@ Use `--with-images=false` for a text-only server; the assistant skill remains th
 ./bin/sliders render output/VIDEO_ID --rewrite output/VIDEO_ID/derived/rewrite.json
 ./bin/sliders clean-cache output/VIDEO_ID
 ```
+
+`--focus` accepts `top-left`, `top-right`, `bottom-left`, or `bottom-right`. Each preset compares exactly half the frame width and half its height: for example, `top-right` is equivalent to `--include '50%,0%-100%,50%'`. Only comparison pixels are restricted; saved images remain full frames. The setting is recorded in the manifest. Changing it recomputes slide selection from cached video while allowing unchanged transcript acquisition to be reused. It cannot be combined with `--include` or `--exclude`; use a custom rectangle instead when a quarter does not fit the layout. With no region options the default remains full-frame comparison. Focus applies to automatic detection; importing an existing slide directory retains its existing selection.
+
+A quadrant can ignore speaker movement elsewhere, but it can also miss a genuine slide change if the selected quarter stays the same, or detect a changing animation inside that quarter. For the sample's larger slide panel, `--include '25%,0%-100%,80%'` covers more of the presentation when that is preferable.
 
 `--refresh` regenerates slides/transcript while retaining verified cached media. Image and transcript artifacts are hashed before reuse; edits to imported slides/captions invalidate their stage keys. `clean-cache` only removes the bundle's cached media. A completed bundle can still be rewritten/rendered offline; new extraction or ASR may require reacquisition.
 

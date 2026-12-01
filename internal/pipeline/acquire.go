@@ -216,6 +216,7 @@ func Extract(ctx context.Context, source string, cfg Config) (string, *Manifest,
 		m = &Manifest{SchemaVersion: Schema, ToolVersion: Version, SourceID: id, Source: source, Title: filepath.Base(source), Stages: map[string]string{}, StageKeys: map[string]string{}, Artifacts: map[string]Artifact{}, Media: map[string]MediaInfo{}, Dependencies: map[string]string{}}
 	}
 	m.Settings = cfg
+	m.ToolVersion = Version
 	defer save(root, m)
 	for label, tool := range map[string]string{"ffmpeg": cfg.FFmpeg, "ffprobe": cfg.FFprobe} {
 		b, err := command(ctx, tool, "-version")
@@ -331,6 +332,9 @@ func Extract(ctx context.Context, source string, cfg Config) (string, *Manifest,
 			I, E    []string
 			Import  string
 		}{cfg.Sample, cfg.Cooldown, cfg.Similarity, cfg.Include, cfg.Exclude, cfg.SlidesFrom + importSignature})
+		if cfg.Focus != "" {
+			k = key([]string{k, "focus-v1", cfg.Focus})
+		}
 		if !cfg.Force && m.StageKeys["slides"] == k && slidesValid(root, m) {
 			m.Stages["slides"] = "reused"
 		} else {
@@ -519,6 +523,9 @@ func Extract(ctx context.Context, source string, cfg Config) (string, *Manifest,
 	return root, m, nil
 }
 func validateConfig(c Config) error {
+	if _, err := comparisonIncludes(c); err != nil {
+		return err
+	}
 	if c.CaptionKind != "" && c.CaptionKind != "auto" && c.CaptionKind != "manual" && c.CaptionKind != "automatic" {
 		return fmt.Errorf("invalid caption kind")
 	}

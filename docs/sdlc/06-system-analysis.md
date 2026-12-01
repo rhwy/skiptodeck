@@ -80,6 +80,8 @@ N01 supersedes the bundled-downloader proposal. C02/RS01 affect A01/A07 and futu
 
 ## Respond
 
+**C08**, U06/S10: quadrant focus isolates comparison from outside motion on controlled fixtures for all four corners. A synthetic video detected 3 occurrences in full-frame mode and 2 in top-right mode, excluding the speaker-only change while preserving full-size JPEGs. The sample produced 20 occurrences with top-right focus versus 21 in the earlier full-frame run; there is no annotated accuracy verdict. [CHG-003](changes/CHG-003.md) records the analysis and [focus evidence](../evidence/focus.json) the observed integration result.
+
 For U05's later implementation, [BUILD-001](07-10-local-build.md) now records integrated native caption/ASR acquisition, automatic frame extraction, legacy import, reuse, preparation and rendering, plus structural model-exchange tests. These support local functional integration beyond the earlier bounded probes. C07 transcript fidelity, broad downloader reliability, quantified detector accuracy and clean-target packaging remain unproved; the local build does not automatically close those quality claims.
 
 ### Decisions and outputs

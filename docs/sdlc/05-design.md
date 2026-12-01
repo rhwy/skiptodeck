@@ -16,6 +16,8 @@ Components: typed bundle records and atomic JSON IO; YouTube/native file acquisi
 
 Compare small grayscale frames using 7×7 local SSIM windows; keep full-resolution JPEGs. Full frame image identity is hashed separately from occurrence identity. Sampling records requested media time without claiming frame-perfect transitions. Long slides split into bounded primary groups with neighboring context. Rewritten paragraphs reference only their unit's primary source IDs; context must never be copied as additional coverage.
 
+For S10, translate a named focus quadrant into the existing percentage include rectangle before building the comparison mask. Persist the original preset as `settings.focus` and include it in the slide stage key. Leave the key unchanged when focus is omitted to preserve existing default cache reuse. Early validation rejects unknown corners and mixed region options. Image saving remains independent of the comparison mask.
+
 ## Respond
 
 Implement a stage manifest with saved settings, artifacts and checksums; reuse only matching verified artifacts. Failed stages preserve earlier outputs and report partial results. CLI `run`, `extract`, `prepare`, `rewrite`, `validate`, `render`, `doctor`, `clean-cache` cover the local workflow. Credentials stay in environment variables; logs omit signed URLs. Direct rewriting validates every unit response before saving final output.

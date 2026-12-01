@@ -16,7 +16,7 @@ The project follows the 14-process SDLC from the `sdlc-ai-delivery` skill. Begin
 | 10 Transition | [Test guide](../testing.md) and [build record](07-10-local-build.md) | Local user-test handoff ready; redistribution not qualified |
 | 11 Validation | [Local build record](07-10-local-build.md) | Awaiting the user's fitness-for-purpose evaluation |
 | 12 Operation | Future KPI readings and incidents | Not started |
-| 13 Maintenance | [CHG-001](changes/CHG-001.md) as an initial change-impact record | SDLC baseline established; no production maintenance claimed |
+| 13 Maintenance | [CHG-001](changes/CHG-001.md), [CHG-002](changes/CHG-002.md), [CHG-003](changes/CHG-003.md) | Local changes traced; corner focus implemented after U06 user feedback |
 | 14 Disposal | Proposed RET01–RET03 in DISC-001 | Criteria drafted; no retirement decision |
 
 ## Working sequence

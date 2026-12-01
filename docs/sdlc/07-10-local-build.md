@@ -44,6 +44,8 @@ No clean-machine redistribution, three-talk labeled detector benchmark, agreed W
 
 ## Respond
 
+Patch 0.1.1 adds U06/S10 corner-focus comparison, with passing four-corner mask, native video, cache-invalidation/reuse and invalid-flag tests. The sample run used verified cached video and reused its transcript, produced 20 occurrences and retained full-frame images. See [CHG-003](changes/CHG-003.md). This extends the local test scope without closing the outstanding broader quality gates.
+
 The local candidate is ready for user testing through [the test guide](../testing.md). The assistant skill and optional configured model adapter share the validated rewrite contract. Without either, the generated notes remain explicitly labeled as source text rather than an AI rewrite. Source evidence can be reused to improve editorial work without repeating acquisition.
 
 Trace: U05 → NEED01–04 → RC01–RC07 → B01–B04 → V01–V09. CHG-002 enumerates affected upstream/downstream artifacts. The initial Define/Prove/Build/Deliver release gates are not falsely marked signed; user authorization covers this reversible local test implementation, and user validation remains pending.

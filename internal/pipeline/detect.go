@@ -18,6 +18,29 @@ import (
 
 type Region struct{ X1, Y1, X2, Y2 float64 }
 
+func comparisonIncludes(c Config) ([]string, error) {
+	if c.Focus == "" {
+		return c.Include, nil
+	}
+	if len(c.Include) > 0 || len(c.Exclude) > 0 {
+		return nil, fmt.Errorf("--focus cannot be combined with --include or --exclude; use one region selection method")
+	}
+	var region string
+	switch c.Focus {
+	case "top-left":
+		region = "0%,0%-50%,50%"
+	case "top-right":
+		region = "50%,0%-100%,50%"
+	case "bottom-left":
+		region = "0%,50%-50%,100%"
+	case "bottom-right":
+		region = "50%,50%-100%,100%"
+	default:
+		return nil, fmt.Errorf("invalid --focus %q: choose top-left, top-right, bottom-left or bottom-right", c.Focus)
+	}
+	return []string{region}, nil
+}
+
 func ParseRegion(s string, w, h int) (Region, error) {
 	p := strings.Split(s, "-")
 	if len(p) != 2 {
@@ -55,8 +78,12 @@ func ParseRegion(s string, w, h int) (Region, error) {
 func comparison(img image.Image, c Config) ([]float64, []bool, error) {
 	b := img.Bounds()
 	w, h := b.Dx(), b.Dy()
+	includes, err := comparisonIncludes(c)
+	if err != nil {
+		return nil, nil, err
+	}
 	var inc, exc []Region
-	for _, s := range c.Include {
+	for _, s := range includes {
 		r, e := ParseRegion(s, w, h)
 		if e != nil {
 			return nil, nil, e
