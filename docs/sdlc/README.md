@@ -6,14 +6,14 @@ The project follows the 14-process SDLC from the `sdlc-ai-delivery` skill. Begin
 | --- | --- | --- |
 | 1 Business or Mission Analysis | [DISC-001](../discovery.md) | Discovery recorded; proposed mission measures await review |
 | 2 Stakeholder Needs and Requirements Definition | [NEED-001](02-stakeholder-needs.md) | U05 implementation and U07 presentation/distribution scope recorded |
-| 3 System Requirement Definition | [REQ-001](03-local-contract.md) and [initial requirements](../requirements.md) | RC01–RC16 defined; help/docs/themes assertions added |
+| 3 System Requirement Definition | [REQ-001](03-local-contract.md) and [initial requirements](../requirements.md) | RC01–RC22 defined; delivery/skip/PDF/collections and identity assertions traced |
 | 4 Architecture Definition | [ARCH-001](04-architecture.md) | Native candidate and U07 presentation/distribution extension implemented |
 | 5 Design Definition | [DESIGN-001](05-design.md) | Components and behavioral checks defined |
 | 6 System Analysis | [SA-001](06-system-analysis.md) | Discovery claims assessed with explicit limits; human verdict review pending |
 | 7 Implementation | [Local build record](07-10-local-build.md), [DIST-001](08-distribution.md) | CLI, converter, layouts, installers, bundled skill and static site implemented |
 | 8 Integration | [Local build record](07-10-local-build.md), [DIST-001](08-distribution.md) | Native workflows, local installation and cross-platform packages exercised |
-| 9 Verification | [Local build record](07-10-local-build.md), [DIST-001](08-distribution.md) | Tests, archive checksums, isolated installation and browser evidence recorded; hosted checks pending |
-| 10 Transition | [Installation guide](../distribution.md) and [DIST-001](08-distribution.md) | CLI/skill packages and static site locally verified; hosted deployment pending |
+| 9 Verification | [Local build record](07-10-local-build.md), [DIST-001](08-distribution.md) | Local and native Linux/macOS/Windows checks pass; public package installation and browser evidence in DELIVERY-001 |
+| 10 Transition | [Installation guide](../distribution.md) and [DIST-001](08-distribution.md) | CLI/skill downloads and documentation published through Pages; online installation verified |
 | 11 Validation | [Local build record](07-10-local-build.md) | User accepts focused selection for their test; new presentation/distribution trial pending |
 | 12 Operation | Future KPI readings and incidents | Not started |
 | 13 Maintenance | [CHG-001](changes/CHG-001.md), [CHG-002](changes/CHG-002.md), [CHG-003](changes/CHG-003.md), [CHG-004](changes/CHG-004.md), [CHG-005](changes/CHG-005.md) | Focus and U07 presentation/distribution changes traced |
@@ -44,3 +44,5 @@ U07 presentation/distribution implementation and local verification are complete
 U08 conditional sprint closure/push authorization and R20–R22 implementation are tracked in [SPRINT-001](09-sprint-closeout.md). The full user guide is [Markdown-sourced](../guide/index.md) and rendered into the distribution site.
 
 U09 extends processes 2–10 through R23–R28 / RC17–RC22: unified identity, absolute intro skip, temporary output by default, review/managed cleanup, native PDF, collections and the restrained site. [CHG-006](changes/CHG-006.md) records upstream scope/impact; [DELIVERY-001](10-deliverables.md) records verification and hosted transition. The requester authorizes push/setup/online checks after refreshing GitHub authentication. The earlier workflow-scope rejection remains historical evidence, superseded only by observed successful publication.
+
+The current public handoff is 0.4.0: [site](https://rhwy.github.io/skiptodeck/), [guide](https://rhwy.github.io/skiptodeck/docs/), [hosted verification](https://github.com/rhwy/skiptodeck/actions/runs/46716732585). Processes 7–10 have bounded evidence in DELIVERY-001. Earlier gate/quality limitations remain explicit; U09 authorizes this functional distribution without inventing formal recognition-quality acceptance.

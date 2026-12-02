@@ -51,3 +51,7 @@ The specified origin is reachable and the GitHub repository was observed public/
 ### Observed push outcome
 
 Commit `77fb70d` contains the completed refinement. `git push -u origin main` reached GitHub but was rejected because the authenticated OAuth App lacks `workflow` scope for `.github/workflows/build.yml`. No remote branch or workflow run was created; the runs API returned an empty list. The user has been asked to refresh the GitHub CLI login with `workflow` scope, after which the already-authorized push can resume. Do not remove workflow files or describe this as a successful publication. Host CLI/skill reproducibility and isolated installation checks also passed for the final 0.3.0 build.
+
+### U09 continuation supersedes the earlier authorization block
+
+The requester refreshed GitHub authorization and explicitly authorized push/setup/online verification. U09 implementation and its test portability correction are pushed. [DELIVERY-001](10-deliverables.md) records successful native Linux/macOS/Windows CI, packaging, Pages deployment and actual public package installation. The workflow-scope rejection above remains the historical result of the earlier attempt.

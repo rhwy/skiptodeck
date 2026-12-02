@@ -1,6 +1,6 @@
 # Deliverable-first workflows and public transition
 
-artifact_id: DELIVERY-001; process_id: 7–10, feedback from 11/13; owner: agent implementation/evidence, requester fitness review; version: 0.4.0, 1 December 2026; status: local verification, hosted transition in progress. Sources: U09, CHG-006, RC17–RC22. Consumers: delivery handoff, user guide, hosted readiness.
+artifact_id: DELIVERY-001; process_id: 7–10, feedback from 11/13; owner: agent implementation/evidence, requester fitness review; version: 0.4.0, 1 December 2026; status: locally/hosted verified and publicly distributed; user fitness review pending. Sources: U09, CHG-006, RC17–RC22. Consumers: delivery handoff, user guide, hosted readiness.
 
 ## Sense
 
@@ -25,3 +25,11 @@ Final build/install/browser and hosted results are appended after execution. See
 ### First hosted run and portability corrections
 
 The first push (`db862b7`) succeeded and Pages was configured with `build_type=workflow`. Run [46716174662](https://github.com/rhwy/skiptodeck/actions/runs/46716174662) passed Linux/macOS native verification/installation. Windows ran the new extraction/delivery/PDF code but exposed two test assumptions: relative paths cannot cross checkout/temp drive letters, and the runner's PDF text extractor needs an explicit UTF-8 output encoding. The relative-path fixture now runs from its bundle parent and PDF verification requests UTF-8. These checks are retained rather than skipped. Deployment was correctly withheld after the failed job; rerun evidence follows.
+
+### Successful hosted and public transition
+
+Code commit `14302cc` passes [run 46716732585](https://github.com/rhwy/skiptodeck/actions/runs/46716732585): Linux, macOS and Windows native tests and installers, six-target packaging and Pages deployment all succeed (completed 1 December 2026, 18:44 UTC). The site is configured with workflow publishing and enforced HTTPS at [rhwy.github.io/skiptodeck](https://rhwy.github.io/skiptodeck/).
+
+On 2 December 2026, public browser/HTTP checks returned 200 for all twelve archive URLs, sixteen theme/layout examples and eight guide pages. The public manifest reports 0.4.0. The theme-agent prompt anchor resolves. Both public CLI and skill packages were downloaded, checksum-verified, installed into owned temporary directories and executed successfully as 0.4.0; those test directories were then removed. The local preview process was stopped after online verification.
+
+This closes the authorized functional/publication scope. No tagged GitHub Release was created; downloads are served directly by Pages. Broad recognition-quality benchmarks, clean-machine qualification, macOS signing and live-playlist reliability remain separate evidence limits. The approved example’s retained bundle remains available for user review alongside final files.

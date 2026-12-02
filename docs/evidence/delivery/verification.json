@@ -1,6 +1,6 @@
 {
   "artifact_id": "EV-DELIVERY-001",
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "version": "0.4.0",
   "scope": "U09 / R23-R28 / RC17-RC22",
   "environment": "macOS arm64; Go 1.26.1; CGO_ENABLED=0",
@@ -13,7 +13,8 @@
     "scripts/build-site.sh": "passed: complete guide, sixteen theme/layout examples and twelve downloads",
     "browser": "desktop 1440px and mobile 390px visually inspected; no horizontal overflow; agent prompt anchor and native download links checked",
     "platform_detection": "Apple Silicon and Windows client hints, Linux arm64 token, unknown Mac CPU and mobile fallback checked; manual choice retained",
-    "url_cleanup": "tracked/current text audit permits only approved video ID 8heRXDyKc78; old generated test folders removed"
+    "url_cleanup": "tracked/current text audit permits only approved video ID 8heRXDyKc78; old generated test folders removed",
+    "actionlint": "passed: both GitHub workflows"
   },
   "approved_live_example": {
     "source": "https://youtu.be/8heRXDyKc78?si=YW6ykGXXZE2cM8on",
@@ -23,12 +24,38 @@
     "first_slide_start_ms": 20000,
     "source_duration_ms": 2673280,
     "raw_caption_segments": 1265,
-    "outputs": ["Markdown", "source Markdown", "HTML", "images", "PDF"],
+    "outputs": [
+      "Markdown",
+      "source Markdown",
+      "HTML",
+      "images",
+      "PDF"
+    ],
     "pdf_pages": 32,
     "pdf_bytes": 5838666,
-    "pdf_validation": "Poppler text extraction and raster visual review; maximum word xMax 558.691pt within 559.28pt right margin; no JavaScript"
+    "pdf_validation": "Poppler text extraction and raster visual review; maximum word xMax 558.691pt within 559.28pt right margin; no JavaScript",
+    "pdf_theme": "github"
   },
-  "hosted": {"status": "pending_push_and_observation"},
+  "hosted": {
+    "status": "passed",
+    "code_commit": "14302ccac5758a534486a5dc83c57f7a369caad9",
+    "run": "https://github.com/rhwy/skiptodeck/actions/runs/46716732585",
+    "completed_utc": "2026-12-01T18:44:00Z",
+    "native_jobs": [
+      "ubuntu-latest",
+      "macos-latest",
+      "windows-latest"
+    ],
+    "jobs": "native tests/installers, package and deploy-pages all passed",
+    "pages": "https://rhwy.github.io/skiptodeck/",
+    "pages_build_type": "workflow",
+    "https_enforced": true,
+    "public_check_date": "2026-12-02",
+    "public_urls_checked": 36,
+    "public_url_failures": 0,
+    "public_installation": "CLI and skill downloaded from Pages, checksum-verified, installed to owned temporary directories and executed as version 0.4.0; temporary directories removed",
+    "first_run": "46716174662 failed Windows test portability checks; corrected rather than skipped"
+  },
   "limits": [
     "Live extraction smoke is not an annotated slide/transcript quality benchmark",
     "Playlist enumeration order/deduplication has deterministic fixtures; no new live playlist smoke",
